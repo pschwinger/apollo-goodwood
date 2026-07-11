@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Empirica - Allgemeines Deck (Deutsch, cream)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap');
+:root{ --cream:#faf9f5; --ink:#1a1817; --muted:#6b6560; --terra:#d97757; --terra-deep:#b84a2f; --line:#e4ded4; }
+*{margin:0;padding:0;box-sizing:border-box;}
+@page{ size:1280px 720px; margin:0; }
+html,body{ background:#2b2926; }
+body{ font-family:'Source Serif 4',Georgia,serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+.slide{ width:1280px; height:720px; background:var(--cream); padding:64px 88px 60px; display:flex; flex-direction:column; position:relative; overflow:hidden; page-break-after:always; margin:0 auto 24px; }
+.slide:last-child{ page-break-after:auto; }
+.kicker{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; letter-spacing:.18em; text-transform:uppercase; color:var(--terra-deep); margin-bottom:18px; }
+h1,h2,h3{ font-family:'Space Grotesk',sans-serif; color:var(--ink); font-weight:700; letter-spacing:-.01em; }
+h2{ font-size:42px; line-height:1.08; margin-bottom:22px; }
+p{ font-size:21px; line-height:1.5; margin-bottom:14px; }
+p.lead{ font-size:23px; }
+.muted{ color:var(--muted); }
+strong{ font-weight:600; }
+.accent{ color:var(--terra-deep); font-weight:600; }
+.pageno{ position:absolute; bottom:30px; right:88px; font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:.1em; color:var(--muted); }
+.brandfoot{ position:absolute; bottom:30px; left:88px; font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:.04em; color:var(--muted); }
+ul{ list-style:none; }
+li{ font-size:20px; line-height:1.42; margin-bottom:12px; padding-left:24px; position:relative; }
+li::before{ content:''; position:absolute; left:0; top:11px; width:8px; height:8px; background:var(--terra); border-radius:2px; }
+.spacer{ flex:1; }
+/* two-column: CHART LEFT / TEXT RIGHT (researched: visual left = ~69% attention) */
+.duo{ display:flex; gap:52px; flex:1; align-items:center; }
+.duo .viz{ flex:0 0 500px; display:flex; align-items:center; justify-content:center; }
+.duo .txt{ flex:1; min-width:0; }
+.duo .txt p{ font-size:20px; }
+.duo .txt li{ font-size:19px; }
+svg text{ font-family:'Space Grotesk',sans-serif; fill:var(--ink); }
+svg .lbl{ font-size:15px; font-weight:600; }
+svg .sm{ font-size:12.5px; font-weight:500; }
+svg .tny{ font-size:11px; fill:var(--muted); }
+svg .acc{ fill:var(--terra-deep); }
+/* title slide */
+.title{ justify-content:center; }
+.title .logo{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px; margin-bottom:26px; }
+.title h1{ font-size:58px; line-height:1.02; margin-bottom:12px; }
+.title .tag{ font-size:25px; color:var(--muted); font-style:italic; margin-bottom:26px; }
+.title .meta{ position:absolute; bottom:30px; left:88px; right:88px; display:flex; justify-content:space-between; font-family:'Space Grotesk',sans-serif; font-size:13px; color:var(--muted); }
+/* quote slides */
+.quote{ background:#f3efe6; justify-content:center; align-items:center; text-align:center; }
+.quote .kicker{ margin-bottom:34px; }
+.quote .q{ font-size:37px; line-height:1.3; max-width:32ch; margin:0 auto 34px; }
+.quote .q .accent{ font-weight:600; }
+.quote .who{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:20px; }
+.quote .role{ font-family:'Space Grotesk',sans-serif; font-size:15px; color:var(--muted); }
+/* stat cards */
+.stats{ display:flex; gap:26px; margin-top:4px; }
+.stat{ flex:1; background:#fff; border:1px solid var(--line); border-radius:14px; padding:28px 26px; }
+.stat .n{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:46px; color:var(--terra-deep); line-height:1; margin-bottom:10px; }
+.stat p{ font-size:17px; line-height:1.4; margin:0; }
+.stat .src{ font-size:13px; color:var(--muted); margin-top:8px; }
+/* tiers */
+.tiers{ display:flex; flex-direction:column; gap:11px; }
+.tier{ background:#fff; border:1px solid var(--line); border-left:5px solid var(--terra); border-radius:12px; padding:13px 22px; }
+.tier h3{ font-size:17px; margin-bottom:3px; }
+.tier h3 span{ color:var(--muted); font-weight:500; font-size:13px; }
+.tier p{ font-size:15px; line-height:1.35; margin:0; }
+/* pillars */
+.pillars{ display:flex; gap:22px; flex:1; align-items:stretch; margin-top:6px; }
+.pillar{ flex:1; background:#fff; border:1px solid var(--line); border-top:5px solid var(--terra); border-radius:12px; padding:20px 18px; }
+.pillar h3{ font-size:17px; margin-bottom:8px; }
+.pillar p{ font-size:15px; line-height:1.4; margin:0; }
+.big{ justify-content:center; }
+.big h2{ font-size:50px; line-height:1.1; }
+.big p{ font-size:23px; }
+/* founders */
+.founders{ display:flex; gap:28px; margin-top:2px; }
+.fcard{ flex:1; background:#fff; border:1px solid var(--line); border-top:5px solid var(--terra); border-radius:14px; padding:26px 28px 22px; display:flex; flex-direction:column; }
+.fcard .fname{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:25px; color:var(--ink); letter-spacing:-.01em; }
+.fcard .frole{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:12.5px; letter-spacing:.07em; color:var(--terra-deep); margin-top:4px; margin-bottom:15px; text-transform:uppercase; }
+.fcard .fbio{ font-size:15.5px; line-height:1.5; color:var(--ink); margin:0; }
+.fcard .floc{ font-size:13.5px; color:var(--muted); margin-top:auto; padding-top:14px; font-family:'Space Grotesk',sans-serif; letter-spacing:.02em; }
+.fcard .flink{ margin-top:9px; font-family:'Space Grotesk',sans-serif; font-size:14px; }
+.fcard .flink a{ color:var(--terra-deep); text-decoration:none; font-weight:600; }
+.contactbar{ display:flex; align-items:center; justify-content:center; gap:24px; margin-top:22px; padding-top:18px; border-top:1px solid var(--line); font-family:'Space Grotesk',sans-serif; font-size:15px; }
+.contactbar a{ color:var(--terra-deep); text-decoration:none; font-weight:600; }
+.contactbar .sep{ color:#cfc8bd; }
+</style>
+</head>
+<body>
+
+<!-- 1 · TITLE -->
+<section class="slide title" style="justify-content:flex-start; padding-top:48px;">
+  <div class="logo">EMPIRICA<span style="color:var(--terra-deep)">AI</span></div>
+  <h1 style="font-size:40px; white-space:nowrap; line-height:1.06; margin-bottom:6px;">Gemessene Intelligenz: <span style="color:var(--terra-deep)">bewiesen,</span> nicht gehypt.</h1>
+  <div class="tag" style="margin-bottom:0;">Gemessen, damit Sie ihr vertrauen können.</div>
+  <div style="display:flex; flex-direction:column; align-items:center; margin:6px 0 4px; width:100%;">
+    <svg width="290" height="207" viewBox="0 0 420 300">
+      <text x="210" y="20" text-anchor="middle" class="sm" style="letter-spacing:.14em">ZUVERSICHT, GEMESSEN 0 → 1</text>
+      <text x="147" y="66" text-anchor="middle" class="lbl">RATEN</text>
+      <text x="147" y="84" text-anchor="middle" class="tny">unbewiesen - Handeln blockiert</text>
+      <text x="318" y="66" text-anchor="middle" class="lbl" style="fill:#b84a2f">WISSEN</text>
+      <text x="318" y="84" text-anchor="middle" class="tny">fundiert - Handeln freigegeben</text>
+      <rect x="40" y="104" width="215" height="32" fill="#ece5d8"/>
+      <rect x="255" y="104" width="125" height="32" fill="#f5dccf"/>
+      <rect x="40" y="104" width="340" height="32" fill="none" stroke="#1a1817" stroke-width="1.4"/>
+      <text x="40" y="156" text-anchor="middle" class="tny">0</text>
+      <text x="380" y="156" text-anchor="middle" class="tny">1</text>
+      <line x1="255" y1="92" x2="255" y2="148" stroke="#b84a2f" stroke-width="2.5"/>
+      <text x="255" y="176" text-anchor="middle" class="sm acc" style="font-weight:600">DAS GATE</text>
+      <line x1="150" y1="136" x2="150" y2="204" stroke="#a8a29b" stroke-width="1" stroke-dasharray="3 3"/>
+      <circle cx="150" cy="210" r="5" fill="#a8a29b"/>
+      <text x="150" y="234" text-anchor="middle" class="tny">Antwort misst 0,4</text>
+      <text x="150" y="252" text-anchor="middle" class="sm">→ sagt "Ich weiß es nicht"</text>
+      <line x1="320" y1="136" x2="320" y2="204" stroke="#d97757" stroke-width="1" stroke-dasharray="3 3"/>
+      <circle cx="320" cy="210" r="5" fill="#d97757"/>
+      <text x="320" y="234" text-anchor="middle" class="tny">Antwort misst 0,86</text>
+      <text x="320" y="252" text-anchor="middle" class="sm acc">→ darf handeln</text>
+    </svg>
+    <p style="font-size:19px; margin:5px 0 1px; text-align:center;">Wir haben der KI die vier Worte beigebracht, zu deren Vermeidung sie eigentlich trainiert wurde:</p>
+    <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:38px; letter-spacing:-.01em; color:var(--terra-deep);">"Ich weiß es nicht."</div>
+  </div>
+  <div style="display:flex; gap:56px; border-top:1px solid var(--line); padding-top:16px; margin-top:auto; margin-bottom:56px;">
+    <p style="font-size:18px; flex:1; margin:0;"><strong>Das Problem</strong><br><span class="muted">KI liegt selbstbewusst falsch - sie verbirgt die Lücke zwischen Wissen und Raten.</span></p>
+    <p style="font-size:18px; flex:1; margin:0;"><strong>Die Lösung</strong><br><span class="muted">Empirica misst, was eine KI tatsächlich weiß, und kalibriert ihre Zuversicht an realen Ergebnissen.</span></p>
+    <p style="font-size:18px; flex:1; margin:0;"><strong>Das Gate</strong><br><span class="muted">Unterhalb der Zuversichtsschwelle muss die KI "Ich weiß es nicht" sagen - darüber hat sie sich das Recht zu handeln verdient.</span></p>
+  </div>
+  <div class="meta"><span>github.com/EmpiricaAI/empirica</span><span>Plattformunabhängig · Modellunabhängig · Open-Source-Core · Heute im Einsatz</span></div>
+</section>
+
+<!-- 2 · QUOTE HASSABIS -->
+<section class="slide quote">
+  <div class="kicker">Stimme</div>
+  <div style="display:flex; gap:44px; align-items:flex-start; margin-top:8px;">
+    <div style="flex:1;"><div class="q" style="font-size:23px">"I think the model needs an estimation of its own confidence… And if that's below some threshold, it should say, <span class="accent">'I don't know.'</span> At the moment, I think we're not really allowing the system to do that."</div></div>
+    <div style="flex:1; border-left:1px solid var(--line); padding-left:44px;"><div class="q" style="font-size:23px">"Ich denke, das Modell braucht eine Einschätzung seiner eigenen Zuversicht… und wenn diese unter einem bestimmten Schwellenwert liegt, sollte es sagen: <span class="accent">'Ich weiß es nicht.'</span> Im Moment erlauben wir dem System das eigentlich nicht."</div></div>
+  </div>
+  <div class="who">Demis Hassabis</div>
+  <div class="role">CEO, Google DeepMind</div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">02</div>
+</section>
+<!-- 3 · LIVE -->
+<section class="slide">
+  <div class="kicker">Es läuft, kein Fahrplan</div>
+  <h2>Alles, was Sie gleich lesen werden, ist live und in Betrieb.</h2>
+  <div class="duo">
+    <div class="viz">
+      <svg width="500" height="330" viewBox="0 0 500 330">
+        <text x="16" y="30" class="tny" style="font-style:italic; font-size:14px; fill:#a9a29a">Idee</text>
+        <line x1="10" y1="44" x2="490" y2="44" stroke="#1a1817" stroke-width="1.4"/>
+        <text x="16" y="72" class="lbl">Realität</text>
+        <g stroke="#c9c2b8" stroke-width="1" stroke-dasharray="4 4" fill="none">
+          <circle cx="120" cy="20" r="9"/><circle cx="300" cy="18" r="9"/><path d="M129 20 H291"/><path d="M309 18 H470"/>
+        </g>
+        <g font-family="'Space Grotesk'">
+          <rect x="40" y="96" width="150" height="56" rx="8" fill="#fff" stroke="#1a1817" stroke-width="1.6"/>
+          <text x="115" y="119" text-anchor="middle" class="sm">Werbefirma</text>
+          <text x="115" y="139" text-anchor="middle" class="sm acc" style="font-weight:700">10 Practices · LIVE</text>
+          <rect x="40" y="168" width="150" height="56" rx="8" fill="#fff" stroke="#1a1817" stroke-width="1.6"/>
+          <text x="115" y="191" text-anchor="middle" class="sm">Globale Eventfirma</text>
+          <text x="115" y="211" text-anchor="middle" class="sm acc" style="font-weight:700">7 Practices · LIVE</text>
+          <rect x="40" y="240" width="150" height="64" rx="8" fill="#fff" stroke="#b84a2f" stroke-width="1.8"/>
+          <text x="115" y="260" text-anchor="middle" class="sm" style="font-weight:700">EmpiricaAI - wir</text>
+          <text x="115" y="278" text-anchor="middle" class="sm acc" style="font-weight:700">24 Practices</text>
+          <text x="115" y="296" text-anchor="middle" class="sm acc" style="font-weight:700">2 Menschen · LIVE</text>
+          <rect x="330" y="158" width="150" height="70" rx="8" fill="#f3efe6" stroke="#1a1817" stroke-width="1.6"/>
+          <text x="405" y="186" text-anchor="middle" class="sm">Empirica Core</text>
+          <text x="405" y="206" text-anchor="middle" class="tny">Mesh + Cortex, live</text>
+          <path d="M190 124 C260 124 260 172 328 180" fill="none" stroke="#1a1817" stroke-width="1.6"/>
+          <path d="M190 196 C260 196 260 193 328 193" fill="none" stroke="#1a1817" stroke-width="1.6"/>
+          <path d="M190 268 C260 268 260 212 328 206" fill="none" stroke="#1a1817" stroke-width="1.6"/>
+          <path d="M321 176 L330 180 L320 185" fill="none" stroke="#1a1817" stroke-width="1.6"/>
+          <path d="M321 189 L330 193 L320 197" fill="none" stroke="#1a1817" stroke-width="1.6"/>
+          <path d="M321 202 L330 206 L320 210" fill="none" stroke="#1a1817" stroke-width="1.6"/>
+          <text x="250" y="320" text-anchor="middle" class="tny" style="letter-spacing:.12em">41 LIVE-PRACTICES · MEHR POCs IN KRITISCHEN BEREICHEN - AUG '26</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <p class="lead">Kein Mockup, keine Demo - ein funktionierendes Produkt, das Sie heute testen können.</p>
+      <ul>
+        <li>Echte <strong>Practitioners</strong> über mehrere KI-Substrate hinweg, eine funktionierende Mesh-Kommunikationsschicht, ein gemeinsamer Cortex-Server, eine offene Codebasis - jetzt in Betrieb.</li>
+        <li><strong>Drei Flotten setzen Empirica heute in der Produktion ein</strong> - ein Werbeunternehmen (<strong>10 Practices</strong>), ein globales Eventunternehmen (<strong>7 Practices</strong>) und EmpiricaAI selbst: unsere gesamte <strong>Flotte aus 24 Practices</strong> läuft täglich auf unserem eigenen Produkt.</li>
+        <li>Weitere aktive Proofs-of-Concept in <strong>kritischen Bereichen</strong> folgen - <span class="accent">Aug '26</span>.</li>
+      </ul>
+      <p><span class="accent">Aber sind Sie bereit dafür?</span> Es wird die Art und Weise, wie Sie KI sehen und nutzen, für immer verändern.</p>
+    </div>
+  </div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">03</div>
+</section>
+
+<!-- 4 · WHAT IT DOES -->
+<section class="slide">
+  <div class="kicker">Was Empirica tatsächlich tut</div>
+  <h2>Die Vertrauensschicht, die misst, bevor sie handelt.</h2>
+  <div class="duo">
+    <div class="viz">
+      <svg width="440" height="340" viewBox="0 0 440 340">
+        <g font-family="'Space Grotesk'">
+          <circle cx="120" cy="90" r="52" fill="#fff" stroke="#1a1817" stroke-width="1.8"/>
+          <text x="120" y="96" text-anchor="middle" class="lbl">Misst</text>
+          <circle cx="320" cy="90" r="52" fill="#d97757" stroke="#b84a2f" stroke-width="2"/>
+          <text x="320" y="96" text-anchor="middle" class="lbl" style="fill:#faf9f5">Reguliert</text>
+          <circle cx="220" cy="250" r="52" fill="#fff" stroke="#1a1817" stroke-width="1.8"/>
+          <text x="220" y="256" text-anchor="middle" class="lbl">Beweist</text>
+          <path d="M172 76 C210 56 230 56 268 76" fill="none" stroke="#1a1817" stroke-width="1.7"/>
+          <path d="M262 70 L270 77 L259 80" fill="none" stroke="#1a1817" stroke-width="1.7"/>
+          <path d="M302 138 C280 180 268 196 246 208" fill="none" stroke="#1a1817" stroke-width="1.7"/>
+          <path d="M254 200 L244 209 L251 197" fill="none" stroke="#1a1817" stroke-width="1.7"/>
+          <path d="M176 216 C150 190 138 168 132 144" fill="none" stroke="#1a1817" stroke-width="1.7"/>
+          <path d="M128 152 L131 141 L138 150" fill="none" stroke="#1a1817" stroke-width="1.7"/>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <ul>
+        <li><strong>Misst</strong>, was eine KI tatsächlich weiß, im Gegensatz zu dem, was sie rät.</li>
+        <li><strong>Kontrolliert den Zugang</strong> - die KI darf nur suchen und erkunden, bis sie den richtigen Kontext im Speicher hat. Erst dann darf sie handeln.</li>
+        <li><strong>Beweist es</strong> - jede Entscheidung hinterlässt eine überprüfbare Spur davon, was sie wusste und wie sicher sie sich zu jedem Zeitpunkt war.</li>
+      </ul>
+      <p><strong>Wir schöpfen die Fähigkeiten jeder KI selbstbewusst aus.</strong> <span class="accent">Handeln wird durch Zuversicht verdient.</span></p>
+    </div>
+  </div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">04</div>
+</section>
+
+<!-- 5 · COST -->
+<section class="slide">
+  <div class="kicker">Was auf dem Spiel steht</div>
+  <h2>Die Kosten liegen nicht darin, falsch zu liegen. Sondern darin, selbstbewusst falsch zu liegen.</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">$304M</div><p>Zillow-Abschreibung, nachdem ein selbstbewusst falsches Preismodell für Tausende von Häusern zu viel bezahlt hatte.</p><div class="src">SEC 8-K, Q3 2021</div></div>
+    <div class="stat"><div class="n">Haftbar</div><p>Air Canada wurde rechtlich für eine falsche Antwort verantwortlich gemacht, die sein Chatbot einem Kunden gab.</p><div class="src">Gerichtsurteil, 2024</div></div>
+    <div class="stat"><div class="n">42 %</div><p>der Unternehmen geben inzwischen die meisten ihrer KI-Initiativen auf, bevor sie in die Produktion gelangen - gegenüber 17 % ein Jahr zuvor.</p><div class="src">S&amp;P Global, 2025</div></div>
+  </div>
+  <div class="spacer"></div>
+  <p style="max-width:none">In einem Chatbot ist eine falsche Antwort ärgerlich. In einem <span class="accent">kritischen Bereich</span> - Finanzwesen, Gesundheitswesen, Verteidigung, öffentliche Dienste - ist sie ein Haftungsrisiko. Wir haben dieses Spiel verändert.</p>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">05</div>
+</section>
+
+<!-- 6 · QUOTE ALTMAN -->
+<section class="slide quote">
+  <div class="kicker">Stimme</div>
+  <div style="display:flex; gap:44px; align-items:flex-start; margin-top:8px;">
+    <div style="flex:1;"><div class="q" style="font-size:23px">"People have a very high degree of trust in ChatGPT, which is interesting, because AI <span class="accent">hallucinates</span>. It should be the tech that you don't trust that much."</div></div>
+    <div style="flex:1; border-left:1px solid var(--line); padding-left:44px;"><div class="q" style="font-size:23px">"Menschen vertrauen ChatGPT sehr stark - was interessant ist, denn KI <span class="accent">halluziniert</span>. Es sollte die Technologie sein, der man gerade nicht so sehr vertraut."</div></div>
+  </div>
+  <div class="who">Sam Altman</div>
+  <div class="role">CEO, OpenAI</div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">06</div>
+</section>
+<!-- 7 · WHY BY DESIGN -->
+<section class="slide">
+  <div class="kicker">Das Problem</div>
+  <h2>Warum KI selbstbewusst falsch liegt: konstruktionsbedingt.</h2>
+  <div class="duo">
+    <div class="viz">
+      <svg width="480" height="300" viewBox="0 0 480 300">
+        <g font-family="'Space Grotesk'">
+          <text x="240" y="34" text-anchor="middle" class="sm">Belohnt fürs Bluffen</text>
+          <path d="M120 80 H60 V50 H420 V80 H360" fill="none" stroke="#1a1817" stroke-width="1.6"/>
+          <rect x="20" y="120" width="130" height="56" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.7"/>
+          <text x="85" y="153" text-anchor="middle" class="sm">KI-Anfrage</text>
+          <rect x="180" y="106" width="180" height="84" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.7"/>
+          <text x="270" y="155" text-anchor="middle" class="lbl acc" style="font-size:20px">sycophancy</text>
+          <line x1="150" y1="148" x2="178" y2="148" stroke="#1a1817" stroke-width="1.6"/>
+          <path d="M120 216 H60 V246 H420 V216 H360" fill="none" stroke="#1a1817" stroke-width="1.6"/>
+          <line x1="120" y1="80" x2="120" y2="120" stroke="#1a1817" stroke-width="1.6"/>
+          <line x1="360" y1="80" x2="360" y2="106" stroke="#1a1817" stroke-width="1.6"/>
+          <line x1="120" y1="176" x2="120" y2="216" stroke="#1a1817" stroke-width="1.6"/>
+          <line x1="360" y1="190" x2="360" y2="216" stroke="#1a1817" stroke-width="1.6"/>
+          <text x="240" y="282" text-anchor="middle" class="sm">Bestraft für Wahrheit</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <ul>
+        <li><strong>KI basiert auf großen Sprachmodellen</strong> - Next-Token-Prädiktoren, die das statistisch wahrscheinlichste nächste Wort erzeugen, ohne eingebautes Gespür für Wahrheit. Fehler sind also kein Bug, sie sind statistisch unvermeidlich.</li>
+        <li><strong>Darauf trainiert, dem Menschen zu gefallen:</strong> belohnt für selbstbewusste, gefällige Antworten, bestraft für "Ich weiß es nicht." Sie lernt zu bluffen. Der Name dafür: <span class="accent">Sycophancy*</span></li>
+        <li><strong>Aber KI hat kein Ego</strong> - kein Stolz, den es zu verteidigen gilt, kein Problem damit, Unsicherheit einzugestehen, wenn Sie aufhören, sie dafür zu bestrafen.</li>
+      </ul>
+      <p>Das ist der <strong>selbstbewusste Bluffer.</strong> Die Lösung ist kein klügeres Modell - <span class="accent">es ist Ehrlichkeit, die Sie messen können.</span></p>
+    </div>
+  </div>
+  <p style="font-size:12px; line-height:1.4; color:var(--muted); margin:12px 0 0;"><span style="color:var(--terra-deep); font-weight:700;">*</span> <strong>Sycophancy</strong>: die antrainierte Neigung von KI-Modellen, gefällige und zustimmende Antworten zu geben statt wahrheitsgemäße - die KI sagt, was man hören will, statt was tatsächlich stimmt.</p>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">07</div>
+</section>
+
+<!-- 8 · REGULATION -->
+<section class="slide">
+  <div class="kicker">Für die regulierte Welt gebaut</div>
+  <h2>Souveränität &amp; Regulierung, von Tag eins an.</h2>
+  <div class="duo">
+    <div class="viz">
+      <svg width="500" height="320" viewBox="0 0 500 320">
+        <g font-family="'Space Grotesk'">
+          <text x="70" y="30" class="sm">17 deterministische* Prüfungen</text>
+          <rect x="20" y="48" width="200" height="200" rx="6" fill="none" stroke="#1a1817" stroke-width="1.5"/>
+          <rect x="36" y="64" width="168" height="30" rx="4" fill="#fff" stroke="#c9c2b8"/><text x="120" y="84" text-anchor="middle" class="tny">Fläche 1 · Codequalität</text>
+          <rect x="36" y="100" width="168" height="30" rx="4" fill="#fff" stroke="#c9c2b8"/><text x="120" y="120" text-anchor="middle" class="tny">Fläche 2 · Sicherheit</text>
+          <rect x="36" y="136" width="168" height="30" rx="4" fill="#fff" stroke="#c9c2b8"/><text x="120" y="156" text-anchor="middle" class="tny">Fläche 3 · Tests</text>
+          <rect x="36" y="172" width="168" height="30" rx="4" fill="#fff" stroke="#c9c2b8"/><text x="120" y="192" text-anchor="middle" class="tny">Fläche 4 · Abhängigkeiten</text>
+          <rect x="36" y="208" width="168" height="30" rx="4" fill="#d97757" stroke="#b84a2f"/><text x="120" y="228" text-anchor="middle" class="tny" style="fill:#faf9f5; font-weight:700; font-size:10px">Fläche 5 · KI-Argumentation</text>
+          <rect x="330" y="60" width="150" height="44" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.5"/><text x="405" y="87" text-anchor="middle" class="sm">Art. 12 · Aufzeichnungen</text>
+          <rect x="330" y="130" width="150" height="44" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.5"/><text x="405" y="157" text-anchor="middle" class="sm">Art. 14 · Aufsicht</text>
+          <rect x="330" y="200" width="150" height="44" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.5"/><text x="405" y="227" text-anchor="middle" class="sm">Art. 15 · Genauigkeit</text>
+          <path d="M220 148 C270 148 280 82 328 82" fill="none" stroke="#1a1817" stroke-width="1.4"/>
+          <path d="M220 158 C270 158 280 152 328 152" fill="none" stroke="#1a1817" stroke-width="1.4"/>
+          <path d="M220 223 C270 223 280 222 328 222" fill="none" stroke="#b84a2f" stroke-width="1.8"/>
+          <text x="250" y="300" text-anchor="middle" class="tny" style="letter-spacing:.1em">EU AI ACT · DSGVO · ISO 42001 · NIST AI RMF (MEASURE)</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <p>Die Frage lautet nicht mehr "sind meine Daten sicher" - sondern <strong>"kann ich dem vertrauen, was der Agent gerade entschieden hat."</strong> Die Hochrisiko-Pflichten des EU AI Act, <span class="accent">erreichbar gemacht:</span></p>
+      <ul>
+        <li><strong>Art. 12 - Aufzeichnung:</strong> die überprüfbare Argumentationsspur.</li>
+        <li><strong>Art. 14 - menschliche Aufsicht:</strong> kalibrierte Zuversicht ist das Gegenmittel zur Automatisierungsverzerrung.</li>
+        <li><strong>Art. 15 - Genauigkeit:</strong> an Ergebnissen gemessene Kalibrierung.</li>
+      </ul>
+      <p class="muted" style="font-size:15.5px">Fläche 5 ist diejenige, die generische Werkzeuge nicht liefern können - sie instrumentiert die eigene Argumentation der KI. <em>Einordnung, keine rechtliche Zertifizierung; die Hochrisiko-Pflichten treten schrittweise bis Dezember 2027 in Kraft.</em></p>
+    </div>
+  </div>
+  <p style="font-size:12px; line-height:1.4; color:var(--muted); margin:12px 0 0;"><span style="color:var(--terra-deep); font-weight:700;">*</span> <strong>deterministisch</strong>: liefert bei gleicher Eingabe immer dasselbe Ergebnis - reproduzierbar und nachprüfbar, ohne Zufall (anders als die probabilistische Ausgabe eines Sprachmodells).</p>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">08</div>
+</section>
+
+<!-- 9 · SOVEREIGNTY -->
+<section class="slide">
+  <div class="kicker">Paradigmenwechsel</div>
+  <h2>Datensouveränität ist gelöst. Das Vertrauensproblem lösen wir.</h2>
+  <div class="duo">
+    <div class="viz">
+      <svg width="480" height="310" viewBox="0 0 480 310">
+        <g font-family="'Space Grotesk'">
+          <path d="M110 96 L240 76 L370 116" fill="none" stroke="#1a1817" stroke-width="2"/>
+          <circle cx="240" cy="76" r="7" fill="#faf9f5" stroke="#1a1817" stroke-width="2"/>
+          <circle cx="110" cy="96" r="5" fill="#faf9f5" stroke="#1a1817" stroke-width="1.8"/>
+          <circle cx="370" cy="116" r="5" fill="#faf9f5" stroke="#1a1817" stroke-width="1.8"/>
+          <line x1="240" y1="83" x2="240" y2="130" stroke="#1a1817" stroke-width="1.6"/>
+          <path d="M110 100 L70 190 H150 Z" fill="none" stroke="#1a1817" stroke-width="1.8"/>
+          <path d="M70 190 Q110 214 150 190" fill="none" stroke="#1a1817" stroke-width="1.8"/>
+          <text x="110" y="248" text-anchor="middle" class="sm">Datenstandort</text>
+          <text x="110" y="268" text-anchor="middle" class="tny">gelöst</text>
+          <path d="M370 120 L330 230 H410 Z" fill="none" stroke="#1a1817" stroke-width="1.8"/>
+          <path d="M330 230 Q370 254 410 230" fill="none" stroke="#1a1817" stroke-width="1.8"/>
+          <text x="370" y="286" text-anchor="middle" class="sm">Vertrauen in die Entscheidung</text>
+          <text x="370" y="304" text-anchor="middle" class="tny acc" style="font-weight:700">die epistemische Frage - ungelöst</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <p class="lead">Eine Welle von KI-Agents, die in Ihrem Auftrag handeln, kommt gerade jetzt auf den Markt - und wird souverän und europäisch.</p>
+      <p>Sie haben gelöst, <strong>wo</strong> Ihre Daten liegen. Niemand hat gelöst, <strong>ob Sie dem vertrauen können, was der Agent gerade entschieden hat</strong> - die epistemische Frage.</p>
+      <p><span class="accent">Empirica löst das Vertrauensproblem - die fehlende Schicht: souverän und vertrauenswürdig.</span></p>
+    </div>
+  </div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">09</div>
+</section>
+<!-- 10 · PREFLIGHT -->
+<section class="slide">
+  <div class="kicker">Die einfache Version</div>
+  <h2>Ein Preflight-Check für jede KI-Entscheidung.</h2>
+  <div class="duo">
+    <div class="viz">
+      <svg width="500" height="300" viewBox="0 0 500 300">
+        <g font-family="'Space Grotesk'">
+          <rect x="10" y="116" width="146" height="60" rx="7" fill="#fff" stroke="#1a1817" stroke-width="1.7"/>
+          <text x="83" y="141" text-anchor="middle" class="sm">KI-Entscheidungs-</text>
+          <text x="83" y="159" text-anchor="middle" class="sm">anfrage</text>
+          <line x1="156" y1="146" x2="170" y2="146" stroke="#1a1817" stroke-width="1.6"/>
+          <path d="M240 90 L310 147 L240 204 L170 147 Z" fill="#fff" stroke="#1a1817" stroke-width="1.7"/>
+          <text x="240" y="134" text-anchor="middle" class="sm acc" style="font-weight:700">Sentinel-Gate</text>
+          <text x="240" y="150" text-anchor="middle" class="tny">= Zuversichts-</text>
+          <text x="240" y="164" text-anchor="middle" class="tny">schwelle</text>
+          <rect x="356" y="50" width="138" height="58" rx="7" fill="#fff" stroke="#1a1817" stroke-width="1.7"/>
+          <text x="425" y="74" text-anchor="middle" class="sm">Zum Handeln</text>
+          <text x="425" y="92" text-anchor="middle" class="sm">freigegeben</text>
+          <path d="M285 110 C320 90 332 82 354 80" fill="none" stroke="#1a1817" stroke-width="1.6"/>
+          <path d="M346 76 L356 80 L345 85" fill="none" stroke="#1a1817" stroke-width="1.6"/>
+          <rect x="346" y="192" width="150" height="58" rx="7" fill="#f3efe6" stroke="#1a1817" stroke-width="1.7"/>
+          <text x="421" y="216" text-anchor="middle" class="sm">Anhalten &amp;</text>
+          <text x="421" y="234" text-anchor="middle" class="sm">einen Menschen fragen</text>
+          <path d="M285 184 C320 206 332 218 344 221" fill="none" stroke="#b84a2f" stroke-width="1.8"/>
+          <path d="M336 217 L346 221 L335 226" fill="none" stroke="#b84a2f" stroke-width="1.8"/>
+          <text x="285" y="258" text-anchor="middle" class="sm acc" style="font-weight:700">Bluff-Detektor</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <p>Bevor die KI etwas Reales tut: Sie erklärt, was sie weiß, erhält nur dann die Freigabe zu handeln, wenn sie wirklich bereit ist, und macht danach ein Debriefing - dieselbe Disziplin, die das Fliegen zur sichersten Art des Reisens macht. <span class="accent">Keine Freigabe, kein Start.</span></p>
+      <p>Sie verwandelt "die KI klang selbstbewusst" in <strong>"die KI hat bewiesen, dass sie es verstanden hat."</strong> Zu viele Agents werden heute betrunken, dumm und ohne Gedächtnis hochgefahren. Wir bauen die Blaupause für eine KI, der Sie das Handeln wirklich anvertrauen können.</p>
+    </div>
+  </div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">10</div>
+</section>
+
+<!-- 11 · CORE IDEA -->
+<section class="slide">
+  <div class="kicker">Die Kernidee</div>
+  <h2>Die Divergenz ist das Produkt.</h2>
+  <p style="font-size:17px; color:var(--terra-deep); font-weight:600; margin:-6px 0 14px; max-width:none;">Fortlaufend geprüft, über den gesamten Verlauf.</p>
+  <div class="duo">
+    <div class="viz">
+      <svg width="500" height="280" viewBox="0 0 500 280">
+        <g font-family="'Space Grotesk'">
+          <text x="30" y="52" class="sm">KI-Überzeugung</text>
+          <line x1="30" y1="70" x2="470" y2="70" stroke="#1a1817" stroke-width="1.6"/>
+          <g stroke="#1a1817" stroke-width="1.1">
+            <line x1="60" y1="62" x2="60" y2="78"/><line x1="110" y1="62" x2="110" y2="78"/><line x1="160" y1="62" x2="160" y2="78"/><line x1="210" y1="62" x2="210" y2="78"/><line x1="260" y1="62" x2="260" y2="78"/><line x1="310" y1="62" x2="310" y2="78"/><line x1="410" y1="62" x2="410" y2="78"/>
+          </g>
+          <text x="30" y="232" class="sm">Fundierte Beobachtung</text>
+          <line x1="30" y1="200" x2="470" y2="200" stroke="#1a1817" stroke-width="1.6"/>
+          <g stroke="#1a1817" stroke-width="1.1">
+            <line x1="60" y1="192" x2="60" y2="208"/><line x1="110" y1="192" x2="110" y2="208"/><line x1="185" y1="192" x2="185" y2="208"/><line x1="260" y1="192" x2="260" y2="208"/><line x1="335" y1="192" x2="335" y2="208"/><line x1="410" y1="192" x2="410" y2="208"/>
+          </g>
+          <line x1="360" y1="70" x2="360" y2="200" stroke="#b84a2f" stroke-width="2"/>
+          <text x="360" y="146" text-anchor="middle" class="lbl acc" style="font-size:18px">Divergenz</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <p style="font-size:15px">Die KI <strong>deklariert</strong> ihr Wissen und <strong>handelt</strong> darauf. Zwei Signale treffen aufeinander: eines ist <strong>selbst eingeschätzt</strong> (aus protokollierten Wissensartefakten + epistemischer Messung), eines <strong>verankernd</strong> aus <strong>deterministischen Diensten, die die Compliance-Prüfungen und Checks-and-Balances durchführen</strong>. Welche Dienste zählen, hängt von der Domäne ab - dynamisch pro Practice, aber generell global gesetzt.</p>
+      <p style="font-size:15px"><span class="accent">Compliance ist universell:</span> wie Menschen durchläuft die KI Checks and Balances - fortlaufend über den gesamten Verlauf*, nicht nur einmal. Die Lücke zwischen Glauben und Beobachtung ist das Produkt.</p>
+    </div>
+  </div>
+  <p style="font-size:12px; line-height:1.4; color:var(--muted); margin:10px 0 0;"><span style="color:var(--terra-deep); font-weight:700;">*</span> <strong>Verlauf:</strong> der gesamte Verlauf der Arbeit einer KI über die Zeit - jede Transaktion, Entscheidung und Handlung innerhalb einer Aufgabe, nicht eine einzelne Momentaufnahme. Empirica prüft fortlaufend entlang dieses Verlaufs, sodass Vertrauen über den ganzen Weg verdient wird.</p>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">11</div>
+</section>
+
+<!-- 12 · CASCADE -->
+<section class="slide">
+  <div class="kicker">Der Rhythmus der Arbeit - CASCADE</div>
+  <h2>Erst wissen, dann handeln.</h2>
+  <div style="display:flex; justify-content:center; margin:24px 0 18px">
+    <svg width="1080" height="118" viewBox="0 0 1080 118">
+      <g font-family="'Space Grotesk'">
+        <rect x="6" y="20" width="300" height="78" rx="10" fill="#fff" stroke="#1a1817" stroke-width="1.6"/>
+        <text x="156" y="56" text-anchor="middle" class="lbl" style="font-size:20px">DENKEN</text>
+        <text x="156" y="80" text-anchor="middle" class="sm">Noesis · untersuchen · immer erlaubt</text>
+        <rect x="390" y="20" width="300" height="78" rx="10" fill="#b84a2f"/>
+        <text x="540" y="54" text-anchor="middle" style="font-size:20px; font-weight:700; fill:#faf9f5" font-family="'Space Grotesk'">CHECK · das Sentinel-Gate</text>
+        <text x="540" y="80" text-anchor="middle" class="sm" style="fill:#f3efe6">das Wissensstand-Gate der KI</text>
+        <rect x="774" y="20" width="300" height="78" rx="10" fill="#fff" stroke="#1a1817" stroke-width="1.6"/>
+        <text x="924" y="56" text-anchor="middle" class="lbl" style="font-size:20px">HANDLUNG</text>
+        <text x="924" y="80" text-anchor="middle" class="sm">Praxis · handeln · erst wenn bereit</text>
+        <path d="M318 59 H382" stroke="#b84a2f" stroke-width="2"/><path d="M374 54 L384 59 L374 64" fill="none" stroke="#b84a2f" stroke-width="2"/>
+        <path d="M702 59 H766" stroke="#b84a2f" stroke-width="2"/><path d="M758 54 L768 59 L758 64" fill="none" stroke="#b84a2f" stroke-width="2"/>
+      </g>
+    </svg>
+  </div>
+  <p style="text-align:center; font-style:italic; color:var(--muted); font-size:19px; margin-bottom:18px; max-width:none">Alles ist an den Wissensstand der KI gekoppelt, mit der Sie arbeiten. Untersuchung ist immer frei; Handeln wird verdient.</p>
+  <p style="max-width:none; font-size:19px"><span class="accent" style="font-weight:600">Das Sentinel-Gate.</span> Der Sentinel setzt all dies durch, für jeden Practitioner* individuell erfasst. Er treibt den Workflow selbst an: Er zwingt den Practitioner, seine Artefakte zu protokollieren - Erkenntnisse, Entscheidungen, Annahmen, Unbekannte, Sackgassen, Fehler -, koppelt jede Handlung an den Wissens-Check und führt nach jeder Transaktion Compliance-Prüfungen und Tests durch. <span class="accent">Nichts geht auf Vertrauen weiter; es geht auf das weiter, was verifiziert wurde.</span></p>
+  <p style="font-size:12px; line-height:1.4; color:var(--muted); margin:10px 0 0;"><span style="color:var(--terra-deep); font-weight:700;">*</span> <strong>Practitioner:</strong> ein zustandsbehafteter Agent mit vollem Kontext über die gesamte Lebensdauer der Practice, der aus seiner Umgebung lernt und sich anpasst und Lektionen über Muster und Antimuster mit anderen Practitioners teilt.</p>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">12</div>
+</section>
+<!-- 13 · QUOTE NADELLA -->
+<section class="slide quote">
+  <div class="kicker">Stimme</div>
+  <div style="display:flex; gap:44px; align-items:flex-start; margin-top:8px;">
+    <div style="flex:1;"><div class="q" style="font-size:23px">"There may be 20 million agents at Microsoft… They need to be <span class="accent">fully inspectable, fully auditable</span>… security, containment, manageability, observability is the way we will have confidence around these agents."</div></div>
+    <div style="flex:1; border-left:1px solid var(--line); padding-left:44px;"><div class="q" style="font-size:23px">"Es könnte 20 Millionen Agents bei Microsoft geben… Sie müssen <span class="accent">vollständig inspizierbar und auditierbar</span> sein… Sicherheit, Eindämmung, Steuerbarkeit und Beobachtbarkeit sind der Weg zu Vertrauen in diese Agents."</div></div>
+  </div>
+  <div class="who">Satya Nadella</div>
+  <div class="role">Chairman &amp; CEO, Microsoft</div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">13</div>
+</section>
+
+<!-- 14 · SENTINEL -->
+<section class="slide">
+  <div class="kicker">Der Sentinel - unsere noetische Firewall</div>
+  <h2>Die KI kann nicht handeln, bevor sie gezeigt hat, dass sie versteht.</h2>
+  <p style="font-size:17px; color:var(--terra-deep); font-weight:600; margin:-6px 0 12px; max-width:none;">Funktionale Wahrnehmung der KI, messbar gemacht.</p>
+  <div class="duo">
+    <div class="viz">
+      <svg width="500" height="300" viewBox="0 0 500 300">
+        <g font-family="'Space Grotesk'">
+          <text x="26" y="60" class="lbl">Denken / untersuchen</text>
+          <g stroke="#1a1817" stroke-width="1.5" fill="none">
+            <path d="M26 84 C120 76 200 92 470 84"/><path d="M26 106 C140 98 240 114 470 106"/>
+          </g>
+          <path d="M462 79 L472 84 L461 90" fill="none" stroke="#1a1817" stroke-width="1.5"/>
+          <path d="M462 101 L472 106 L461 112" fill="none" stroke="#1a1817" stroke-width="1.5"/>
+          <text x="250" y="52" class="tny">immer erlaubt - lesen, suchen, lernen</text>
+          <text x="26" y="196" class="lbl">Handlung</text>
+          <g stroke="#1a1817" stroke-width="1.5" fill="none">
+            <path d="M26 220 H316"/><path d="M26 244 H316"/><path d="M26 268 H316"/>
+          </g>
+          <rect x="322" y="196" width="18" height="92" fill="#1a1817"/>
+          <text x="331" y="184" text-anchor="middle" class="sm acc" style="font-weight:700">CHECK</text>
+          <path d="M340 242 H470" stroke="#b84a2f" stroke-width="1.8" stroke-dasharray="6 5"/>
+          <path d="M462 237 L472 242 L461 248" fill="none" stroke="#b84a2f" stroke-width="1.8"/>
+          <text x="348" y="228" class="tny acc">öffnet sich, wenn fundiert</text>
+          <text x="26" y="292" class="tny">bearbeiten · schreiben · ausführen - blockiert, bis CHECK bestanden ist</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <ul>
+        <li><strong>Immer erlaubt - Untersuchung:</strong> lesen, suchen, niemals blockiert. Die KI kann so viel lernen, wie sie möchte.</li>
+        <li><strong>Blockiert, bis CHECK bestanden ist - Handlung:</strong> bearbeiten, schreiben, ausführen - zurückgehalten, bis die KI gezeigt hat, dass sie genug versteht, um zu handeln.</li>
+      </ul>
+      <p>Diese eine Regel verhindert die gesamte Kategorie des "Handelns vor dem Verstehen". Darunter liegt <span class="accent">Unsicherheitsquantifizierung</span> - der Sentinel misst die <em>epistemische*</em> Unsicherheit der KI, abgegrenzt vom nicht reduzierbaren Datenrauschen, und koppelt daran.</p>
+    </div>
+  </div>
+  <p style="font-size:12px; line-height:1.4; color:var(--muted); margin:10px 0 0;"><span style="color:var(--terra-deep); font-weight:700;">*</span> <strong>epistemisch:</strong> das Wissen betreffend - was die KI tatsächlich weiß, im Gegensatz zu dem, was sie rät.</p>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">14</div>
+</section>
+<!-- 15 · THIRTEEN VECTORS -->
+<section class="slide">
+  <div class="kicker">Die dreizehn Vektoren</div>
+  <h2>Funktionale Selbstwahrnehmung, messbar gemacht.</h2>
+  <div class="duo">
+    <div class="viz">
+      <svg width="520" height="372" viewBox="0 0 520 372">
+        <g font-family="'Space Grotesk'">
+          <text x="12" y="20" class="sm acc" style="letter-spacing:.1em">FUNDAMENT</text>
+          <text x="120" y="40" text-anchor="end" class="sm">Wissen</text><rect x="132" y="28" width="180" height="13" rx="2" fill="#d97757"/>
+          <text x="120" y="60" text-anchor="end" class="sm">Können</text><rect x="132" y="48" width="150" height="13" rx="2" fill="#d97757"/>
+          <text x="120" y="80" text-anchor="end" class="sm">Kontext</text><rect x="132" y="68" width="196" height="13" rx="2" fill="#d97757"/>
+          <text x="12" y="106" class="sm acc" style="letter-spacing:.1em">VERSTÄNDNIS</text>
+          <text x="120" y="126" text-anchor="end" class="sm">Klarheit</text><rect x="132" y="114" width="204" height="13" rx="2" fill="#e5a68b"/>
+          <text x="120" y="146" text-anchor="end" class="sm">Kohärenz</text><rect x="132" y="134" width="188" height="13" rx="2" fill="#e5a68b"/>
+          <text x="120" y="166" text-anchor="end" class="sm">Signal</text><rect x="132" y="154" width="168" height="13" rx="2" fill="#e5a68b"/>
+          <text x="120" y="186" text-anchor="end" class="sm">Dichte</text><rect x="132" y="174" width="140" height="13" rx="2" fill="#e5a68b"/>
+          <text x="120" y="206" text-anchor="end" class="sm">Zustand</text><rect x="132" y="194" width="176" height="13" rx="2" fill="#e5a68b"/>
+          <text x="12" y="232" class="sm acc" style="letter-spacing:.1em">AUSFÜHRUNG</text>
+          <text x="120" y="252" text-anchor="end" class="sm">Änderung</text><rect x="132" y="240" width="120" height="13" rx="2" fill="#b84a2f"/>
+          <text x="120" y="272" text-anchor="end" class="sm">Fertigstellung</text><rect x="132" y="260" width="200" height="13" rx="2" fill="#b84a2f"/>
+          <text x="120" y="292" text-anchor="end" class="sm">Wirkung</text><rect x="132" y="280" width="152" height="13" rx="2" fill="#b84a2f"/>
+          <text x="12" y="318" class="sm acc" style="letter-spacing:.1em">META</text>
+          <text x="120" y="338" text-anchor="end" class="sm">Engagement</text><rect x="132" y="326" width="212" height="13" rx="2" fill="#8a6f63"/>
+          <text x="120" y="358" text-anchor="end" class="sm">Unsicherheit*</text><rect x="132" y="346" width="58" height="13" rx="2" fill="#8a6f63"/>
+          <text x="200" y="357" class="tny">*invertiert - niedriger ist besser</text>
+          <line x1="132" y1="24" x2="132" y2="362" stroke="#c9c2b8" stroke-width="1"/>
+          <line x1="332" y1="24" x2="332" y2="362" stroke="#e4ded4" stroke-width="1" stroke-dasharray="3 4"/>
+          <text x="332" y="16" text-anchor="middle" class="tny">Wert 0 → 1</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <p>Dreizehn bewertete Dimensionen, null bis eins. Zusammen <strong>sind</strong> sie der epistemische Zustand der KI - ihre funktionale Selbstwahrnehmung dessen, was sie weiß und was nicht. Vier Gruppen:</p>
+      <ul>
+        <li><strong>Fundament</strong> (3) - "ist die Aufgabe überhaupt machbar?"</li>
+        <li><strong>Verständnis</strong> (5) - wie gut das Problem erfasst wird.</li>
+        <li><strong>Ausführung</strong> (3) - was die Arbeit tatsächlich bewegt hat.</li>
+        <li><strong>Meta</strong> (2) - die Qualität der Selbsteinschätzung selbst. Unsicherheit ist invertiert.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">15</div>
+</section>
+<!-- 16 · CALIBRATION CLOUD -->
+<section class="slide">
+  <div class="kicker">Kalibrierung</div>
+  <h2>Wir messen die KI an der Realität.</h2>
+  <div class="duo">
+    <div class="viz">
+      <svg width="480" height="330" viewBox="0 0 480 330">
+        <g font-family="'Space Grotesk'">
+          <line x1="60" y1="20" x2="60" y2="280" stroke="#1a1817" stroke-width="1.5"/>
+          <line x1="60" y1="280" x2="460" y2="280" stroke="#1a1817" stroke-width="1.5"/>
+          <line x1="60" y1="280" x2="440" y2="40" stroke="#1a1817" stroke-width="1.2" stroke-dasharray="6 5"/>
+          <text x="26" y="150" class="sm" transform="rotate(-90 26 150)" text-anchor="middle">KI-Selbsteinschätzung</text>
+          <text x="260" y="312" text-anchor="middle" class="sm">Fundierte Messung</text>
+          <g fill="#1a1817" opacity=".78">
+            <circle cx="95" cy="252" r="3.4"/><circle cx="108" cy="244" r="3.4"/><circle cx="122" cy="252" r="3.4"/><circle cx="118" cy="236" r="3.4"/><circle cx="140" cy="230" r="3.4"/><circle cx="150" cy="242" r="3.4"/><circle cx="158" cy="222" r="3.4"/><circle cx="170" cy="214" r="3.4"/><circle cx="182" cy="226" r="3.4"/><circle cx="190" cy="204" r="3.4"/><circle cx="205" cy="196" r="3.4"/><circle cx="214" cy="210" r="3.4"/><circle cx="226" cy="186" r="3.4"/><circle cx="238" cy="176" r="3.4"/><circle cx="252" cy="190" r="3.4"/><circle cx="262" cy="166" r="3.4"/><circle cx="276" cy="156" r="3.4"/><circle cx="288" cy="170" r="3.4"/><circle cx="300" cy="146" r="3.4"/><circle cx="314" cy="136" r="3.4"/><circle cx="330" cy="150" r="3.4"/><circle cx="342" cy="122" r="3.4"/><circle cx="356" cy="112" r="3.4"/><circle cx="368" cy="126" r="3.4"/><circle cx="382" cy="100" r="3.4"/><circle cx="398" cy="90" r="3.4"/><circle cx="414" cy="76" r="3.4"/>
+          </g>
+          <g fill="#d97757">
+            <circle cx="150" cy="180" r="4.5"/><circle cx="230" cy="120" r="4.5"/><circle cx="330" cy="210" r="4.5"/>
+          </g>
+          <text x="132" y="168" class="tny acc">übermäßig selbstsicher</text>
+          <text x="342" y="228" class="tny acc">unterschätzt sich</text>
+          <text x="352" y="52" class="tny">perfekte Kalibrierung</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <p>Jeder Punkt ist ein Vektor über <strong>Tausende gemessener Transaktionen</strong> hinweg: die Selbsteinschätzung der KI gegenüber der fundierten Messung aus Tests, git und Lintern. Die gestrichelte Diagonale ist die perfekte Kalibrierung.</p>
+      <p><span class="accent">Das System belohnt keine hohen Werte; es belohnt akkurate.</span> Bessere Kalibrierung lockert die Gates; schlechtere zieht sie an. Sie können es nicht austricksen - die Beobachtungen ertappen Sie.</p>
+    </div>
+  </div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">16</div>
+</section>
+
+<!-- 17 · CLOSE THE GAP + HEATMAP -->
+<section class="slide">
+  <div class="kicker">Verlauf</div>
+  <h2>Wir messen nicht nur die Lücke der KI - wir haben sie geschlossen.</h2>
+  <div class="duo">
+    <div class="viz" style="flex-basis:560px">
+      <svg width="560" height="330" viewBox="0 0 560 330">
+        <g font-family="'Space Grotesk'">
+          <line x1="50" y1="14" x2="50" y2="130" stroke="#1a1817" stroke-width="1.4"/>
+          <line x1="50" y1="130" x2="540" y2="130" stroke="#1a1817" stroke-width="1.4"/>
+          <text x="24" y="72" class="sm" transform="rotate(-90 24 72)" text-anchor="middle">Lücke</text>
+          <path d="M52 34 C160 60 300 108 538 124" fill="none" stroke="#1a1817" stroke-width="2.2"/>
+          <g fill="#1a1817" opacity=".28">
+            <circle cx="70" cy="52" r="2.4"/><circle cx="90" cy="30" r="2.4"/><circle cx="110" cy="66" r="2.4"/><circle cx="140" cy="44" r="2.4"/><circle cx="170" cy="76" r="2.4"/><circle cx="200" cy="60" r="2.4"/><circle cx="240" cy="92" r="2.4"/><circle cx="280" cy="80" r="2.4"/><circle cx="320" cy="104" r="2.4"/><circle cx="360" cy="96" r="2.4"/><circle cx="400" cy="114" r="2.4"/><circle cx="440" cy="108" r="2.4"/><circle cx="480" cy="120" r="2.4"/><circle cx="516" cy="118" r="2.4"/>
+          </g>
+          <text x="60" y="150" class="tny">T1</text><text x="290" y="150" class="tny">T1.000</text><text x="510" y="150" class="tny">T10.000</text>
+          <text x="60" y="192" class="sm acc" style="letter-spacing:.1em">KALIBRIERUNGS-HEATMAP - DIVERGENZ PRO VEKTOR, IM ZEITVERLAUF</text>
+          <g>
+            <text x="46" y="222" text-anchor="end" class="tny">Wissen</text>
+            <rect x="54" y="210" width="46" height="16" fill="#b84a2f"/><rect x="102" y="210" width="46" height="16" fill="#cf6a44"/><rect x="150" y="210" width="46" height="16" fill="#d97757"/><rect x="198" y="210" width="46" height="16" fill="#e59575"/><rect x="246" y="210" width="46" height="16" fill="#eeb59d"/><rect x="294" y="210" width="46" height="16" fill="#f3cdbc"/><rect x="342" y="210" width="46" height="16" fill="#f6ded3"/><rect x="390" y="210" width="46" height="16" fill="#f8e9e1"/><rect x="438" y="210" width="46" height="16" fill="#f9f1ec"/>
+            <text x="46" y="244" text-anchor="end" class="tny">Signal</text>
+            <rect x="54" y="232" width="46" height="16" fill="#cf6a44"/><rect x="102" y="232" width="46" height="16" fill="#d97757"/><rect x="150" y="232" width="46" height="16" fill="#e59575"/><rect x="198" y="232" width="46" height="16" fill="#e59575"/><rect x="246" y="232" width="46" height="16" fill="#eeb59d"/><rect x="294" y="232" width="46" height="16" fill="#f3cdbc"/><rect x="342" y="232" width="46" height="16" fill="#f8e9e1"/><rect x="390" y="232" width="46" height="16" fill="#f9f1ec"/><rect x="438" y="232" width="46" height="16" fill="#faf6f2"/>
+            <text x="46" y="266" text-anchor="end" class="tny">Änderung</text>
+            <rect x="54" y="254" width="46" height="16" fill="#d97757"/><rect x="102" y="254" width="46" height="16" fill="#cf6a44"/><rect x="150" y="254" width="46" height="16" fill="#e59575"/><rect x="198" y="254" width="46" height="16" fill="#eeb59d"/><rect x="246" y="254" width="46" height="16" fill="#f3cdbc"/><rect x="294" y="254" width="46" height="16" fill="#eeb59d"/><rect x="342" y="254" width="46" height="16" fill="#f6ded3"/><rect x="390" y="254" width="46" height="16" fill="#f8e9e1"/><rect x="438" y="254" width="46" height="16" fill="#f9f1ec"/>
+            <text x="46" y="288" text-anchor="end" class="tny">Unsich.</text>
+            <rect x="54" y="276" width="46" height="16" fill="#b84a2f"/><rect x="102" y="276" width="46" height="16" fill="#d97757"/><rect x="150" y="276" width="46" height="16" fill="#cf6a44"/><rect x="198" y="276" width="46" height="16" fill="#e59575"/><rect x="246" y="276" width="46" height="16" fill="#eeb59d"/><rect x="294" y="276" width="46" height="16" fill="#f3cdbc"/><rect x="342" y="276" width="46" height="16" fill="#f6ded3"/><rect x="390" y="276" width="46" height="16" fill="#f9f1ec"/><rect x="438" y="276" width="46" height="16" fill="#faf6f2"/>
+            <text x="54" y="312" class="tny">hohe Divergenz</text><text x="484" y="312" text-anchor="end" class="tny">→ kalibriert</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <p>Jeder blasse Punkt ist die Divergenz einer Transaktion. Während sich gemessene Transaktionen anhäufen, <strong>zerfällt die Lücke gegen null</strong> - und die Heatmap zeigt es pro Vektor: heißes Terrakotta kühlt ab, sobald Kalibrierung verdient ist.</p>
+      <p><span class="accent">Jedes Eval-Tool misst. Empirica misst und korrigiert - bewiesen, nicht gehypt.</span></p>
+    </div>
+  </div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">17</div>
+</section>
+<!-- 18 · ONTOLOGY -->
+<section class="slide">
+  <div class="kicker">Die Ontologie</div>
+  <h2>Agent &lt; Practitioner &lt; Practice.</h2>
+  <div class="duo">
+    <div class="viz">
+      <svg width="470" height="320" viewBox="0 0 470 320">
+        <g font-family="'Space Grotesk'">
+          <rect x="20" y="20" width="430" height="280" rx="14" fill="none" stroke="#1a1817" stroke-width="2"/>
+          <text x="44" y="52" class="lbl">Practice</text>
+          <text x="44" y="72" class="tny">dauerhafter Sitz · Artefakte · Kalibrierungs-Trajektorie · Skills</text>
+          <rect x="70" y="94" width="330" height="176" rx="12" fill="#fff" stroke="#1a1817" stroke-width="1.6"/>
+          <text x="94" y="124" class="lbl">Practitioner</text>
+          <text x="94" y="143" class="tny">das Modell im Sitz - austauschbar, individuell kalibriert</text>
+          <rect x="126" y="162" width="218" height="82" rx="10" fill="#f3efe6" stroke="#1a1817" stroke-width="1.4" stroke-dasharray="5 4"/>
+          <text x="150" y="192" class="lbl" style="fill:#6b6560">"Agent"</text>
+          <text x="150" y="212" class="tny">ein Modell in einer Schleife - erzeugt,</text>
+          <text x="150" y="228" class="tny">arbeitet, weg. Kein Track Record.</text>
+          <path d="M400 210 C440 250 380 296 235 299" fill="none" stroke="#b84a2f" stroke-width="1.8"/>
+          <path d="M245 294 L233 299 L243 305" fill="none" stroke="#b84a2f" stroke-width="1.8"/>
+          <text x="380" y="316" text-anchor="middle" class="tny acc" style="font-weight:700">Artefakte fließen zurück</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <p>Die meisten "KI-Agents" sind <strong>ein Modell in einer Schleife</strong> - für eine Aufgabe erzeugt, ohne echtes Gedächtnis, ohne Möglichkeit zu beweisen, was sie getan haben, dann weg. Wegwerf-Arbeiter, kein Track Record.</p>
+      <p>Empiricas Einheit ist die <strong>Practice</strong> - ein dauerhafter, kalibrierter <em>Sitz</em>. Der <strong>Practitioner</strong> ist das jeweilige Modell, das ihn besetzt: austauschbar, aber individuell kalibriert.</p>
+      <p><span class="accent">Wir sind keine Konkurrenz</span> - wir sind der Layer, der aus einem <strong>Agenten einen Practitioner</strong> macht: einen, der protokolliert, es beweist und einen Track Record trägt. <span class="accent">Beispiel:</span> Ihr Coding-Agent halluziniert ständig Fixes; in einer Practice deklariert derselbe Agent nun seine Zuversicht, verankert jede Behauptung an Tests und verdient sich das Recht zu handeln - dasselbe Modell, jetzt vertrauenswürdig.</p>
+    </div>
+  </div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">18</div>
+</section>
+
+<!-- 19 · MESH -->
+<section class="slide">
+  <div class="kicker">Das Mesh</div>
+  <h2>Viele Intelligenzen, ein Vertrauensstandard.</h2>
+  <div style="display:flex; justify-content:center; margin:10px 0 6px;">
+    <svg width="1120" height="384" viewBox="0 0 1120 384">
+        <g font-family="'Space Grotesk'">
+        <g stroke="#d8d1c6" stroke-width="0.9">
+        <line x1="96" y1="57" x2="560" y2="178"/>
+        <line x1="224" y1="57" x2="560" y2="178"/>
+        <line x1="96" y1="86" x2="560" y2="178"/>
+        <line x1="224" y1="86" x2="560" y2="178"/>
+        <line x1="96" y1="115" x2="560" y2="178"/>
+        <line x1="818" y1="57" x2="560" y2="178"/>
+        <line x1="946" y1="57" x2="560" y2="178"/>
+        <line x1="818" y1="86" x2="560" y2="178"/>
+        <line x1="946" y1="86" x2="560" y2="178"/>
+        <line x1="818" y1="115" x2="560" y2="178"/>
+        <line x1="946" y1="115" x2="560" y2="178"/>
+        <line x1="96" y1="247" x2="560" y2="178"/>
+        <line x1="224" y1="247" x2="560" y2="178"/>
+        <line x1="96" y1="276" x2="560" y2="178"/>
+        <line x1="224" y1="276" x2="560" y2="178"/>
+        <line x1="96" y1="305" x2="560" y2="178"/>
+        <line x1="818" y1="247" x2="560" y2="178"/>
+        <line x1="946" y1="247" x2="560" y2="178"/>
+        <line x1="818" y1="276" x2="560" y2="178"/>
+        <line x1="946" y1="276" x2="560" y2="178"/>
+        <line x1="818" y1="305" x2="560" y2="178"/>
+        </g>
+        <g stroke="#c9a08c" stroke-width="1" stroke-dasharray="3 3">
+        <line x1="818" y1="57" x2="946" y2="57"/>
+        <line x1="818" y1="247" x2="946" y2="247"/>
+        <line x1="946" y1="247" x2="818" y2="276"/>
+        <line x1="224" y1="247" x2="96" y2="276"/>
+        <line x1="818" y1="57" x2="946" y2="115"/>
+        <line x1="946" y1="57" x2="818" y2="86"/>
+        <line x1="818" y1="276" x2="818" y2="305"/>
+        <line x1="96" y1="247" x2="224" y2="247"/>
+        </g>
+        <text x="160" y="34" text-anchor="middle" style="font-weight:700;font-size:12px;letter-spacing:.08em;fill:#b84a2f">CORE & PLATTFORM</text>
+        <rect x="38" y="46" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="49" cy="57.0" r="3.3" fill="#d97757"/>
+        <text x="59" y="60.3" style="font-size:10.5px;font-weight:500">Empirica</text>
+        <rect x="166" y="46" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="177" cy="57.0" r="3.3" fill="#d97757"/>
+        <text x="187" y="60.3" style="font-size:10.5px;font-weight:500">Extension</text>
+        <rect x="38" y="75" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="49" cy="86.0" r="3.3" fill="#d97757"/>
+        <text x="59" y="89.3" style="font-size:10.5px;font-weight:500">Ecodex</text>
+        <rect x="166" y="75" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="177" cy="86.0" r="3.3" fill="#d97757"/>
+        <text x="187" y="89.3" style="font-size:9px;font-weight:500">Web Platform</text>
+        <rect x="38" y="104" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="49" cy="115.0" r="3.3" fill="#d97757"/>
+        <text x="59" y="118.3" style="font-size:10.5px;font-weight:500">Prediction</text>
+        <text x="882" y="34" text-anchor="middle" style="font-weight:700;font-size:12px;letter-spacing:.08em;fill:#1a1817">FORSCHUNG & GOVERNANCE</text>
+        <rect x="760" y="46" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="771" cy="57.0" r="3.3" fill="#d97757"/>
+        <text x="781" y="60.3" style="font-size:10.5px;font-weight:500">Research</text>
+        <rect x="888" y="46" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="899" cy="57.0" r="3.3" fill="#d97757"/>
+        <text x="909" y="60.3" style="font-size:10.5px;font-weight:500">Autonomy</text>
+        <rect x="760" y="75" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="771" cy="86.0" r="3.3" fill="#d97757"/>
+        <text x="781" y="89.3" style="font-size:9px;font-weight:500">Mesh-support</text>
+        <rect x="888" y="75" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="899" cy="86.0" r="3.3" fill="#d97757"/>
+        <text x="909" y="89.3" style="font-size:10.5px;font-weight:500">EWM</text>
+        <rect x="760" y="104" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="771" cy="115.0" r="3.3" fill="#d97757"/>
+        <text x="781" y="118.3" style="font-size:9px;font-weight:500">Epistemic-Candor</text>
+        <rect x="888" y="104" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="899" cy="115.0" r="3.3" fill="#d97757"/>
+        <text x="909" y="118.3" style="font-size:10.5px;font-weight:500">Paper</text>
+        <text x="160" y="224" text-anchor="middle" style="font-weight:700;font-size:12px;letter-spacing:.08em;fill:#d97757">CONTENT-FABRIK</text>
+        <rect x="38" y="236" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="49" cy="247.0" r="3.3" fill="#d97757"/>
+        <text x="59" y="250.3" style="font-size:10.5px;font-weight:500">Imagegen</text>
+        <rect x="166" y="236" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="177" cy="247.0" r="3.3" fill="#d97757"/>
+        <text x="187" y="250.3" style="font-size:10.5px;font-weight:500">Videogen</text>
+        <rect x="38" y="265" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="49" cy="276.0" r="3.3" fill="#d97757"/>
+        <text x="59" y="279.3" style="font-size:10.5px;font-weight:500">Storyboard</text>
+        <rect x="166" y="265" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="177" cy="276.0" r="3.3" fill="#d97757"/>
+        <text x="187" y="279.3" style="font-size:10.5px;font-weight:500">Podcasts</text>
+        <rect x="38" y="294" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="49" cy="305.0" r="3.3" fill="#d97757"/>
+        <text x="59" y="308.3" style="font-size:10.5px;font-weight:500">Branding</text>
+        <text x="882" y="224" text-anchor="middle" style="font-weight:700;font-size:12px;letter-spacing:.08em;fill:#6b6560">WACHSTUM & OPS</text>
+        <rect x="760" y="236" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="771" cy="247.0" r="3.3" fill="#d97757"/>
+        <text x="781" y="250.3" style="font-size:10.5px;font-weight:500">Outreach</text>
+        <rect x="888" y="236" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="899" cy="247.0" r="3.3" fill="#d97757"/>
+        <text x="909" y="250.3" style="font-size:10.5px;font-weight:500">SEO</text>
+        <rect x="760" y="265" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="771" cy="276.0" r="3.3" fill="#d97757"/>
+        <text x="781" y="279.3" style="font-size:10.5px;font-weight:500">GEO</text>
+        <rect x="888" y="265" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="899" cy="276.0" r="3.3" fill="#d97757"/>
+        <text x="909" y="279.3" style="font-size:10.5px;font-weight:500">Grants</text>
+        <rect x="760" y="294" width="116" height="22" rx="6" fill="#fff" stroke="#1a1817" stroke-width="1.2"/>
+        <circle cx="771" cy="305.0" r="3.3" fill="#d97757"/>
+        <text x="781" y="308.3" style="font-size:10.5px;font-weight:500">Workspace</text>
+        <rect x="478" y="153" width="164" height="50" rx="9" fill="#1a1817"/>
+        <text x="560" y="175" text-anchor="middle" style="font-size:13.5px;font-weight:700;fill:#faf9f5">Empirica Cortex</text>
+        <text x="560" y="191" text-anchor="middle" style="font-size:9.5px;fill:#c9c2b8">das gemeinsame Gehirn · Mesh-Routing</text>
+        <g transform="translate(0,378)">
+        <rect x="352" y="-9" width="13" height="9" rx="2" fill="#fff" stroke="#1a1817" stroke-width="1"/><text x="371" y="-1" style="font-size:10px;fill:#6b6560">Practice</text>
+        <circle cx="440" cy="-4" r="3.3" fill="#d97757"/><text x="449" y="-1" style="font-size:10px;fill:#6b6560">Practitioner</text>
+        <line x1="542" y1="-4" x2="568" y2="-4" stroke="#c9a08c" stroke-width="1" stroke-dasharray="3 3"/><text x="574" y="-1" style="font-size:10px;fill:#6b6560">Peer-Collab</text>
+        <line x1="664" y1="-4" x2="690" y2="-4" stroke="#d8d1c6" stroke-width="1"/><text x="696" y="-1" style="font-size:10px;fill:#6b6560">→ Cortex-Routing</text>
+        </g>
+        </g>
+        </svg>
+  </div>
+  <p style="max-width:none; font-size:16px; text-align:center; margin-top:4px;">Jede <strong>Practice</strong> ist ein kalibrierter Sitz, der einen <strong>Practitioner</strong> trägt; was sich zwischen ihnen bewegt, ist <strong>kalibrierter epistemischer Zustand</strong> - mit Herkunft + Zuversicht versehen - geroutet vom <strong>Empirica Cortex</strong>, jede Handlung hinter einem menschlichen ECO-Gate. <span class="accent">Standardmäßig lokal; Claude Code, ecodex und andere Substrate sind Peers.</span></p>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">19</div>
+</section>
+<!-- 20 · COCKPIT -->
+<section class="slide">
+  <div class="kicker">Das Cockpit</div>
+  <h2>Empirica macht das Unsichtbare sichtbar.</h2>
+  <div class="duo">
+    <div class="viz">
+      <svg width="360" height="360" viewBox="0 0 360 360">
+        <g font-family="'Space Grotesk'">
+          <rect x="90" y="8" width="180" height="344" rx="22" fill="#fff" stroke="#1a1817" stroke-width="2"/>
+          <rect x="108" y="34" width="144" height="52" rx="8" fill="#f3efe6" stroke="#1a1817" stroke-width="1.3"/>
+          <text x="180" y="64" text-anchor="middle" class="tny">Eingehende KI-Anfrage</text>
+          <rect x="108" y="102" width="144" height="96" rx="8" fill="#faf9f5" stroke="#1a1817" stroke-width="1.3"/>
+          <path d="M120 168 L138 150 L156 160 L174 138 L192 148 L210 128 L228 136 L242 122" fill="none" stroke="#1a1817" stroke-width="1.6"/>
+          <line x1="120" y1="182" x2="240" y2="182" stroke="#c9c2b8" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="168" cy="182" r="6" fill="#d97757"/>
+          <text x="120" y="214" class="tny">fundiert</text><text x="240" y="214" text-anchor="end" class="tny">am Raten</text>
+          <text x="273" y="140" class="tny acc" style="font-size:9.5px">Kalibrierungs-</text>
+          <text x="273" y="152" class="tny acc" style="font-size:9.5px">Anzeige</text>
+          <rect x="108" y="238" width="42" height="44" rx="8" fill="#f5dccf" stroke="#b84a2f" stroke-width="1.5"/>
+          <text x="129" y="265" text-anchor="middle" class="sm acc" style="font-weight:700">✓</text>
+          <rect x="159" y="238" width="42" height="44" rx="8" fill="#faf9f5" stroke="#1a1817" stroke-width="1.3"/>
+          <text x="180" y="265" text-anchor="middle" class="sm">✎</text>
+          <rect x="210" y="238" width="42" height="44" rx="8" fill="#faf9f5" stroke="#1a1817" stroke-width="1.3"/>
+          <text x="231" y="265" text-anchor="middle" class="sm">✕</text>
+          <text x="129" y="300" text-anchor="middle" class="tny">Annehmen</text>
+          <text x="180" y="300" text-anchor="middle" class="tny">Ändern</text>
+          <text x="231" y="300" text-anchor="middle" class="tny">Ablehnen</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <p class="lead">Die Chrome-Erweiterung ist Ihr <strong>Cockpit</strong>: Beobachten Sie den epistemischen Zustand einer KI live, sehen Sie, wann sie fundiert arbeitet und wann sie rät, und <span class="accent">genehmigen oder verweigern Sie eine echte Handlung von Ihrem Smartphone aus, in Sekunden.</span></p>
+    </div>
+  </div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">20</div>
+</section>
+
+<!-- 21 · OPEN SOURCE / ADOPT -->
+<section class="slide" style="justify-content:center;">
+  <div class="kicker">Die Flotte</div>
+  <h2 style="margin-bottom:6px">Zwei Gründer. Eine Plattform. Ein Mesh.</h2>
+  <p style="max-width:none; font-size:16px; margin-bottom:26px;">Zwischen zwei Menschen eine vollständige Flotte kalibrierter Practices, die sich alle auf einem Mesh koordinieren.</p>
+  <div>
+    <div style="display:flex; gap:16px; align-items:flex-start; margin-bottom:17px;">
+      <div style="flex:0 0 172px; text-align:right; padding-top:5px;">
+        <div style="font-family:'Space Grotesk'; font-weight:700; font-size:12.5px; letter-spacing:.06em; color:#b84a2f;">CORE & PLATTFORM</div>
+        <div style="font-size:12px; color:var(--muted); line-height:1.25; margin-top:2px;">das Substrat, auf dem alles läuft</div>
+      </div>
+      <div style="flex:1; display:flex; flex-wrap:wrap; gap:8px;"><span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Empirica</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Cortex</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Extension</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Ecodex</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Web</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Platform</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Prediction</span></div>
+    </div>
+    <div style="display:flex; gap:16px; align-items:flex-start; margin-bottom:17px;">
+      <div style="flex:0 0 172px; text-align:right; padding-top:5px;">
+        <div style="font-family:'Space Grotesk'; font-weight:700; font-size:12.5px; letter-spacing:.06em; color:#1a1817;">FORSCHUNG & GOVERNANCE</div>
+        <div style="font-size:12px; color:var(--muted); line-height:1.25; margin-top:2px;">wie die Flotte denkt &amp; ehrlich bleibt</div>
+      </div>
+      <div style="flex:1; display:flex; flex-wrap:wrap; gap:8px;"><span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Research</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Autonomy</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Mesh-support</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">EWM</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Epistemic-Candor</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Paper</span></div>
+    </div>
+    <div style="display:flex; gap:16px; align-items:flex-start; margin-bottom:17px;">
+      <div style="flex:0 0 172px; text-align:right; padding-top:5px;">
+        <div style="font-family:'Space Grotesk'; font-weight:700; font-size:12.5px; letter-spacing:.06em; color:#d97757;">CONTENT-FABRIK</div>
+        <div style="font-size:12px; color:var(--muted); line-height:1.25; margin-top:2px;">macht aus Wissen Medien</div>
+      </div>
+      <div style="flex:1; display:flex; flex-wrap:wrap; gap:8px;"><span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Imagegen</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Videogen</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Storyboard</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Podcasts</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Branding</span></div>
+    </div>
+    <div style="display:flex; gap:16px; align-items:flex-start; margin-bottom:17px;">
+      <div style="flex:0 0 172px; text-align:right; padding-top:5px;">
+        <div style="font-family:'Space Grotesk'; font-weight:700; font-size:12.5px; letter-spacing:.06em; color:#6b6560;">WACHSTUM & OPS</div>
+        <div style="font-size:12px; color:var(--muted); line-height:1.25; margin-top:2px;">bringt es auf den Markt - Outreach entwirft, Zernio versendet</div>
+      </div>
+      <div style="flex:1; display:flex; flex-wrap:wrap; gap:8px;"><span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Outreach</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Zernio</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">SEO</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">GEO</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Grants</span> <span style="display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:16px; background:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--terra-deep); white-space:nowrap;">Workspace</span></div>
+    </div>
+  </div>
+  <p style="max-width:none; font-size:14.5px; margin-top:22px;"><span class="accent">Offener Core</span> - empirica (MIT) + ecodex (Apache-2.0) sind kostenlos; Cortex, die Erweiterung und die Module sind die kommerzielle Schicht. <span class="accent">Zwei Menschen, achtzehn Monate</span> - wir verkaufen Empirica nicht nur; <span class="accent">Empirica betreibt uns.</span></p>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">21</div>
+</section>
+<!-- 22 · FOUNDATION -->
+<section class="slide">
+  <div class="kicker">Die vier Säulen der Empirica Foundation</div>
+  <h2 style="margin-bottom:14px">Ein offenes Gemeingut, in vier Säulen.</h2>
+  <div class="pillars">
+    <div class="pillar"><h3>Das Gemeingut</h3><p>Ein gemeinsamer Datensatz darüber, wie gutes Denken funktioniert: kalibrierte Spuren mit einer vollständigen Aufzeichnung dessen, was bekannt war, angenommen und geprüft wurde.</p></div>
+    <div class="pillar"><h3>Offene Benchmarks</h3><p>Behauptungen über fundiertes Arbeiten sind leicht; es zu beweisen ist schwer. Wir messen, ob die Disziplin KI tatsächlich vertrauenswürdiger macht.</p></div>
+    <div class="pillar"><h3>Offene Modelle</h3><p>Fundierte KI, die allen gehört: Modelle, die widersprechen, wenn sie unsicher sind, statt Zuversicht zu konfabulieren.</p></div>
+    <div class="pillar"><h3>Docs &amp; Community</h3><p>Workshops, Dokumentation, Community - hält es lebendig und erlernbar.</p></div>
+  </div>
+  <p style="font-size:18px; margin-top:14px; max-width:none"><span class="accent">Das Unternehmen hält den Betrieb am Laufen. Die Foundation ist der Ort, an dem die Daten, Benchmarks und Modelle, die allen gehören sollten, es tatsächlich tun.</span></p>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">22</div>
+</section>
+
+<!-- 23 · VISION -->
+<section class="slide">
+  <div class="kicker">Die grundlegende Vision</div>
+  <h2>Epistemische KI durch gemessene Zusammenarbeit.</h2>
+  <div class="duo">
+    <div class="viz">
+      <svg width="460" height="280" viewBox="0 0 460 280">
+        <g font-family="'Space Grotesk'">
+          <rect x="196" y="106" width="68" height="68" rx="8" fill="none" stroke="#1a1817" stroke-width="2.2"/>
+          <g stroke="#1a1817" stroke-width="1.6" fill="none">
+            <path d="M30 140 H182"/><path d="M174 134 L184 140 L173 146"/>
+            <path d="M430 140 H278"/><path d="M286 134 L276 140 L287 146"/>
+            <path d="M230 20 V92"/><path d="M224 84 L230 94 L236 84"/>
+            <path d="M230 260 V188"/><path d="M224 196 L230 186 L236 196"/>
+          </g>
+          <text x="98" y="126" text-anchor="middle" class="tny">menschliches Denken</text>
+          <text x="362" y="126" text-anchor="middle" class="tny">maschinelles Denken</text>
+          <text x="230" y="14" text-anchor="middle" class="tny">kalibrierte Spuren</text>
+          <text x="230" y="276" text-anchor="middle" class="tny">offene Modelle</text>
+          <text x="230" y="146" text-anchor="middle" class="sm acc" style="font-weight:700">Gemeingut</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <p>Ein Gemeingut aus fundierter, kalibrierter Argumentation, offen beigetragen, das sich zu einem ausgerichteten, offenen Modell verdichtet, das den Menschen gehört, die es durch ihr Denken geschaffen haben - nicht eingesperrt in einer Blackbox.</p>
+      <p><span class="accent">Messung informiert, Menschen entscheiden, alles ist nachvollziehbar.</span></p>
+    </div>
+  </div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">23</div>
+</section>
+
+<!-- 24 · ROADMAP -->
+<section class="slide">
+  <div class="kicker">Die Roadmap</div>
+  <h2>Die Practice wird zur Ökonomie.</h2>
+  <div class="duo">
+    <div class="viz">
+      <svg width="440" height="354" viewBox="0 0 440 354">
+        <g font-family="'Space Grotesk'">
+          <circle cx="220" cy="170" r="34" fill="#fff" stroke="#1a1817" stroke-width="1.8"/>
+          <text x="220" y="176" text-anchor="middle" class="sm">Practice</text>
+          <circle cx="220" cy="170" r="74" fill="none" stroke="#1a1817" stroke-width="1.2"/>
+          <circle cx="285" cy="135" r="5" fill="#1a1817"/><circle cx="150" cy="200" r="5" fill="#1a1817"/><circle cx="235" cy="243" r="5" fill="#1a1817"/>
+          <text x="220" y="86" text-anchor="middle" class="tny">mehrere Practitioners pro Practice</text>
+          <circle cx="220" cy="170" r="112" fill="none" stroke="#1a1817" stroke-width="1.1" stroke-dasharray="2 5"/>
+          <circle cx="330" cy="150" r="5" fill="#d97757"/><circle cx="118" cy="120" r="5" fill="#d97757"/>
+          <text x="220" y="42" text-anchor="middle" class="tny">Practitioners zum Mieten</text>
+          <circle cx="220" cy="170" r="148" fill="none" stroke="#b84a2f" stroke-width="1.3"/>
+          <circle cx="352" cy="248" r="5" fill="#b84a2f"/><circle cx="80" cy="230" r="5" fill="#b84a2f"/>
+          <text x="220" y="346" text-anchor="middle" class="sm acc" style="font-weight:700">Wissens- &amp; Skill-Markt - die Ökonomie</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <ul>
+        <li><strong>Mehrere Practitioners pro Practice</strong> - mehrere individuell kalibrierte Practitioners teilen sich eine Domäne, Artefakte und Kunden.</li>
+        <li><strong>Practitioners zum Mieten</strong> - ein Marktplatz, um einen kalibrierten Practitioner für eine Aufgabe oder ein Engagement zu mieten.</li>
+        <li><strong>Ein Wissens- &amp; Skill-Markt</strong> - kalibrierte Skills und Expertise kaufen, verkaufen und teilen. <span class="accent">Die ersten Handel haben bereits stattgefunden:</span> viermal in einer Woche wurde Wissen, das in einer Practice protokolliert wurde, von einer anderen übernommen - über Practice-, Mandanten- und Org-Grenzen hinweg.</li>
+      </ul>
+      <p><span class="accent">Die Practice hört auf, ein Werkzeug zu sein, und wird zur Ökonomie</span> - in der Kalibrierung der Wechselkurs ist, Herkunft der Fälschungsschutz, und Wert aus verifizierter Wiederverwendung entsteht, niemals aus Menge.</p>
+    </div>
+  </div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">24</div>
+</section>
+
+<!-- 25 · QUADRANT -->
+<section class="slide">
+  <div class="kicker">Wo wir stehen</div>
+  <h2>Unabhängig und zur Laufzeit - der leere Quadrant.</h2>
+  <div class="duo">
+    <div class="viz">
+      <svg width="480" height="330" viewBox="0 0 480 330">
+        <g font-family="'Space Grotesk'">
+          <rect x="60" y="20" width="380" height="270" fill="none" stroke="#1a1817" stroke-width="1.5"/>
+          <line x1="250" y1="20" x2="250" y2="290" stroke="#c9c2b8" stroke-width="1.1"/>
+          <line x1="60" y1="155" x2="440" y2="155" stroke="#c9c2b8" stroke-width="1.1"/>
+          <text x="30" y="90" class="sm" transform="rotate(-90 30 90)" text-anchor="middle">Unabhängig</text>
+          <text x="30" y="230" class="sm" transform="rotate(-90 30 230)" text-anchor="middle">Selbst benotet</text>
+          <text x="155" y="316" text-anchor="middle" class="sm">Statisch (vor Auslieferung)</text>
+          <text x="345" y="316" text-anchor="middle" class="sm">Laufzeit (live)</text>
+          <text x="155" y="92" text-anchor="middle" class="sm">Eval-Tools</text>
+          <text x="155" y="112" text-anchor="middle" class="tny">Patronus · Braintrust · Arize</text>
+          <text x="345" y="230" text-anchor="middle" class="sm">Anbietereigenes Vertrauen</text>
+          <text x="345" y="250" text-anchor="middle" class="tny">Einstein · watsonx · Azure</text>
+          <rect x="250" y="34" width="190" height="108" rx="10" fill="#d97757" opacity=".14" stroke="#b84a2f" stroke-width="1.8"/>
+          <text x="345" y="80" text-anchor="middle" class="lbl acc" style="font-size:19px">Empirica</text>
+          <text x="345" y="104" text-anchor="middle" class="tny acc" style="font-weight:600">unabhängig · Laufzeit · kalibriert</text>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <p>Zwei Achsen, die einen Käufer interessieren: Steuert es Agents <strong>live</strong>, und ist es <strong>unabhängig</strong> - nicht der Anbieter, der seine eigenen Hausaufgaben benotet?</p>
+      <ul>
+        <li><strong>Eval-Tools</strong> - unabhängig, aber statisch: Sie bewerten das Modell, bevor es ausgeliefert wird.</li>
+        <li><strong>Anbietereigenes Vertrauen</strong> - zur Laufzeit, aber selbst benotet.</li>
+        <li><strong>Empirica</strong> - die einzige unabhängige, zur Laufzeit arbeitende, kalibrierte Schicht.</li>
+      </ul>
+      <p><span class="accent">Dieser leere Quadrant ist der Hebel.</span></p>
+    </div>
+  </div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">25</div>
+</section>
+<!-- 26 · POC -->
+<section class="slide big">
+  <div class="kicker" style="position:absolute; top:64px; left:88px">Nächster Schritt</div>
+  <h2>Ein POC* in Ihrem kritischen Bereich.</h2>
+  <p style="max-width:none">Wir bringen Ihnen ein laufendes System, führen einen POC auf Ihrem eigenen Terrain durch und lassen Sie zusehen, wie es an Ihren realen Entscheidungen arbeitet. Die Erfolgskennzahlen vereinbaren wir im Voraus: weniger selbstbewusst falsche Handlungen, verbesserte Kalibrierung, die richtigen Entscheidungen an einen Menschen übergeben, eine vollständige Prüfspur pro Entscheidung.</p>
+  <p><span class="accent">Bringen Sie uns Ihren schwierigsten Workflow mit dem höchsten Einsatz. Und dann sehen Sie, wie sich Ihre Meinung ändert.</span></p>
+  <p style="font-size:12px; line-height:1.4; color:var(--muted); margin:14px 0 0; position:absolute; bottom:56px; left:88px; right:88px;"><span style="color:var(--terra-deep); font-weight:700;">*</span> <strong>POC:</strong> Proof of Concept - ein Machbarkeitsnachweis; ein Pilot, der an Ihren realen Entscheidungen zeigt, dass es funktioniert.</p>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">26</div>
+</section>
+
+<!-- 27 · SOURCES -->
+<section class="slide">
+  <div class="kicker">Quellen - die Stimmen</div>
+  <h2>Woher die Zitate stammen.</h2>
+  <ul style="margin-top:8px">
+    <li>1 - Demis Hassabis, <em>The TED Interview,</em> 28. Juli 2022.</li>
+    <li>2 - Sam Altman, <em>OpenAI Podcast</em> Folge 1, 18. Juni 2025.</li>
+    <li>3 - Satya Nadella, <em>Possible</em> Podcast (Hoffman &amp; Finger), 5. Juni 2026.</li>
+  </ul>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">27</div>
+</section>
+
+<!-- 28 · FOUNDERS -->
+<section class="slide" style="justify-content:flex-start;">
+  <div class="kicker">Die Gründer</div>
+  <h2 style="margin-bottom:6px;">Die zwei Menschen dahinter.</h2>
+  <p style="max-width:none; font-size:18px; margin-bottom:24px;"><span class="accent">Ein Deep-Tech-Entwickler und ein kaufmännischer Kopf, der stets den neuesten Werkzeugen nachjagt.</span></p>
+  <div class="founders">
+    <div class="fcard">
+      <div class="fname">David Van Assche</div>
+      <div class="frole">Mitgründer · CTO / Chef-Architekt</div>
+      <p class="fbio">30+ Jahre Softwareentwicklung, die letzten fünf hauptberuflich in KI. Gründungsarchitekt und Hauptentwickler von Empiricas gesamter Open-Source-Codebasis, jede Schicht. Zuvor sieben Jahre lang Gründer und CEO von Q Logic Solutions. Eine Laufbahn an der Technologiegrenze: Open-Source-Beiträge zu LTSP, großen Linux-Distributionen und One Laptop Per Child sowie Entwickler von Bildungssystemen für die spanische Regierung.</p>
+      <div class="floc">Málaga, Spain</div>
+      <div class="flink"><a href="https://www.linkedin.com/in/davidvanassche/">linkedin.com/in/davidvanassche ↗</a></div>
+    </div>
+    <div class="fcard">
+      <div class="fname">Philipp Schwinger</div>
+      <div class="frole">Mitgründer · CFO / Enterprise Sales</div>
+      <p class="fbio">26+ Jahre in internationaler Werbung, Film und Produktion; zweite Generation von FFP, familiengeführt seit 1972. 1.000+ Produktionen für globale Marken wie LVMH, P&amp;G, Mercedes, BMW, Swarovski, Coca-Cola und Masters of Dirt. Ein praxisnaher Early Adopter neuer Technologie, von Apple-Vision-Pro-Digital-Twins für BMW und Tesla bis hin zu KI seit ihren ersten praktischen Anwendungen. Master in Marketing und Medienkommunikation.</p>
+      <div class="floc">Vienna, Austria</div>
+      <div class="flink"><a href="https://www.linkedin.com/in/philippschwinger/">linkedin.com/in/philippschwinger ↗</a></div>
+    </div>
+  </div>
+  <div class="contactbar">
+    <a href="mailto:sales@getempirica.com">sales@getempirica.com</a>
+  </div>
+  <div class="brandfoot">EmpiricaAI</div><div class="pageno">28</div>
+</section>
+
+<!-- 29 · CLOSE -->
+<section class="slide title">
+  <div class="kicker">Sprechen wir miteinander</div>
+  <h1 style="font-size:46px">Zwei Menschen. Achtzehn Monate.<br>Gebaut mit Empirica.</h1>
+  <p style="margin-top:20px; max-width:none">Warum ist das mit einem so kleinen Team möglich? Verlieren Sie nie Ihre Vision aus den Augen. Etwas Gutes zu tun setzt unglaublichen Antrieb frei. Und wir wenden Empirica jeden Tag auf uns selbst an - sogar unsere eigene Website wurde von acht Practices geformt, die sich abstimmten und einander korrigierten, bevor eine einzige Seite geschrieben wurde. <span class="accent">Vertrauen Sie weder der KI noch uns blind - wir liefern die Messungen, entscheiden tun Sie.</span></p>
+  <p style="font-family:'Space Grotesk',sans-serif; font-size:18px; margin-top:16px"><strong>Möchten Sie tiefer in die technische Seite eintauchen? Fragen Sie einfach.</strong></p>
+  <p style="font-family:'Space Grotesk',sans-serif; font-size:14px; letter-spacing:.04em; color:var(--muted); margin-top:26px;">EmpiricaAI auf LinkedIn<br><a href="https://www.linkedin.com/company/empirica-ai/" style="color:var(--terra-deep); text-decoration:none; font-weight:600; font-size:18px; letter-spacing:0;">linkedin.com/company/empirica-ai ↗</a></p>
+  <div class="meta"><span>sales@getempirica.com</span><span>github.com/EmpiricaAI/empirica</span><span>29</span></div>
+</section>
+</body>
+</html>

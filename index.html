@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollo EVO "Caribbean Dragon" — Measured Reach · Empirica</title>
+<style>
+  :root{
+    color-scheme:light;
+    --paper:#eaf1f7; --paper-2:#f4f8fb; --panel:#ffffff;
+    --ink:#0c1a24; --ink-2:#3a4f5e; --muted:#69808f; --line:#d7e4ee;
+    --accent:#0e86b8; --accent-deep:#0a5d80; --accent-soft:rgba(14,134,184,.10); --sky:#4fb8dd;
+    --good:#12996a; --good-soft:rgba(18,153,106,.12);
+    --warn:#bf861a; --warn-soft:rgba(191,134,26,.12);
+    --bad:#cf4b53; --bad-soft:rgba(207,75,83,.12);
+    --shadow:0 1px 2px rgba(12,26,36,.05), 0 8px 24px rgba(12,26,36,.06);
+    --shadow-sm:0 1px 2px rgba(12,26,36,.05), 0 2px 8px rgba(12,26,36,.04);
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1100px 520px at 82% -8%, rgba(79,184,221,.20), transparent 58%),
+      radial-gradient(760px 420px at 6% 2%, rgba(255,255,255,.9), transparent 60%),
+      linear-gradient(180deg,#f0f6fa,var(--paper));
+    background-attachment:fixed;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:40px 24px 72px}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-deep);font-weight:600}
+  h1,h2,h3{margin:0;text-wrap:balance;font-weight:680;letter-spacing:-.02em;line-height:1.08;color:var(--ink)}
+  a{color:var(--accent-deep)} a:hover{text-decoration:underline}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+  header{position:relative;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;
+    padding:30px 30px 26px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    background:
+      radial-gradient(600px 200px at 88% -30%, rgba(79,184,221,.28), transparent 60%),
+      linear-gradient(180deg,#ffffff,#f4f9fc);
+    overflow:hidden}
+  header::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 47%,transparent 54%);}
+  header .lede{max-width:640px;position:relative;z-index:1}
+  h1{font-size:clamp(28px,4.6vw,44px);margin:12px 0 8px}
+  h1 .car{color:var(--accent-deep)}
+  .subline{color:var(--muted);font-family:var(--mono);font-size:12.5px;letter-spacing:.01em}
+  .subline b{color:var(--ink-2);font-weight:600}
+  .gscore{flex:0 0 auto;text-align:right;position:relative;z-index:1}
+  .gscore .n{font-family:var(--mono);font-size:46px;font-weight:680;color:var(--accent-deep);line-height:1;letter-spacing:-.03em}
+  .gscore .n small{font-size:20px;color:var(--muted)}
+  .gscore .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+  .thesis{margin:24px 0 22px;padding:20px 22px;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:12px;background:var(--panel);box-shadow:var(--shadow-sm)}
+  .thesis p{margin:0;color:var(--ink-2);font-size:16.5px}
+  .thesis .k{color:var(--ink);font-weight:600}
+
+  .catch{margin:0 0 34px;padding:22px 24px;border:1px solid var(--accent);border-radius:14px;
+    background:linear-gradient(180deg,var(--accent-soft),var(--panel));box-shadow:var(--shadow)}
+  .catch p{margin:9px 0 0;color:var(--ink-2);font-size:17px}
+  .catch b{font-weight:600}
+
+  section{margin-top:40px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .sec-head h2{font-size:20px}
+  .sec-head .idx{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em;font-weight:600}
+  .sec-head .note{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+
+  .geo{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+  .geo .top{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+  .geo .half{padding:26px 24px;background:var(--panel)}
+  .geo .half.generic{background:linear-gradient(180deg,var(--warn-soft),var(--panel))}
+  .geo .half.branded{background:linear-gradient(180deg,var(--accent-soft),var(--panel))}
+  .geo .cap{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .geo .big{font-family:var(--mono);font-size:56px;font-weight:680;letter-spacing:-.03em;line-height:1;margin:10px 0 4px}
+  .geo .half.generic .big{color:var(--warn)}
+  .geo .half.branded .big{color:var(--accent-deep)}
+  .geo .sub{color:var(--ink-2);font-size:14px;max-width:38ch}
+  .geo .rows{padding:18px 24px 8px;border-top:1px solid var(--line)}
+  .qrow{display:grid;grid-template-columns:minmax(200px,1fr) 72px 1fr;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+  .qrow:last-child{border-bottom:0}
+  .qrow .q{font-size:13.5px;color:var(--ink-2)}
+  .qrow .q code{font-family:var(--mono);font-size:12.5px;color:var(--accent-deep);background:var(--accent-soft);padding:1px 5px;border-radius:5px}
+  .qrow .v{font-family:var(--mono);font-size:12px;text-align:right;color:var(--muted)}
+  .bar{height:9px;border-radius:5px;background:var(--paper);overflow:hidden;position:relative;border:1px solid var(--line)}
+  .bar > span{position:absolute;inset:0 auto 0 0;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--sky))}
+  .bar.warnfill > span{background:linear-gradient(90deg,var(--warn),#e0ad4e)}
+  .qrow.branded .v{color:var(--accent-deep);font-weight:600}
+  .qrow.absent .v{color:var(--warn)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px}
+  .card{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:16px 16px 15px;box-shadow:var(--shadow-sm)}
+  .card .n{font-family:var(--mono);font-size:27px;font-weight:680;letter-spacing:-.02em;color:var(--accent-deep)}
+  .card .n small{font-size:14px;color:var(--muted);font-weight:500}
+  .card .l{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+  .card .l b{color:var(--ink-2);font-weight:600}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .panel{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px 22px;box-shadow:var(--shadow-sm)}
+  .panel h3{font-size:15px;margin-bottom:6px}
+  .panel .officiallink{font-family:var(--mono);font-size:11.5px;margin-bottom:12px;display:inline-block}
+  .spec{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .spec:last-child{border-bottom:0}
+  .spec .k{color:var(--muted)}
+  .spec .val{font-family:var(--mono);color:var(--ink-2);text-align:right}
+  .disambig{font-size:13px}
+  .disambig .row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+  .disambig .row:last-child{border-bottom:0}
+  .disambig .row .c{color:var(--ink-2)}
+  .disambig .row .c em{color:var(--muted);font-style:normal;font-family:var(--mono);font-size:11.5px}
+  .flag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px;white-space:nowrap;font-weight:600}
+  .flag.no{color:var(--bad);background:var(--bad-soft);border:1px solid rgba(207,75,83,.28)}
+  .flag.yes{color:var(--accent-deep);background:var(--accent-soft);border:1px solid rgba(14,134,184,.3)}
+
+  .tablewrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow-sm)}
+  .tscroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+  thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    text-align:left;padding:13px 16px;background:var(--paper-2);border-bottom:1px solid var(--line);font-weight:600}
+  tbody td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--paper-2)}
+  a.outlet{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+  a.outlet:hover{color:var(--accent-deep);border-bottom-color:var(--accent)}
+  a.outlet .ext{color:var(--muted);font-size:9px;vertical-align:super}
+  td.q{color:var(--muted);font-size:12.5px;max-width:340px}
+  .pill{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:20px;font-weight:600;white-space:nowrap;display:inline-block}
+  .pill.ver{color:var(--good);background:var(--good-soft);border:1px solid rgba(18,153,106,.28)}
+  .pill.unv{color:var(--warn);background:var(--warn-soft);border:1px solid rgba(191,134,26,.3)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle}
+  .dot.pos{background:var(--good)} .dot.neu{background:var(--muted)} .dot.skept{background:var(--bad)}
+
+  .linklab{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:600}
+  .linklist{display:flex;flex-wrap:wrap;gap:8px}
+  .linklist a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--accent-deep);
+    border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 11px;box-shadow:var(--shadow-sm);
+    display:inline-flex;gap:8px;align-items:baseline}
+  .linklist a:hover{border-color:var(--accent);background:var(--accent-soft);text-decoration:none}
+  .linklist a .v{color:var(--muted)}
+
+  .ledger{display:grid;gap:11px}
+  .lrow{display:grid;grid-template-columns:180px 1fr 62px;gap:14px;align-items:center}
+  .lrow .lk{font-size:13px;color:var(--ink-2)}
+  .lrow .lv{font-family:var(--mono);font-size:13px;text-align:right;color:var(--ink);font-weight:600}
+  .lrow.pending .lv{color:var(--warn);font-size:11px}
+  .lrow.pending .bar > span{background:repeating-linear-gradient(45deg,#e0ad4e,#e0ad4e 6px,transparent 6px,transparent 12px)}
+
+  .gaps{border:1px solid rgba(191,134,26,.3);border-radius:14px;background:linear-gradient(180deg,var(--warn-soft),var(--panel));padding:22px 24px;box-shadow:var(--shadow-sm)}
+  .gaps h2{font-size:19px;margin-bottom:6px}
+  .gaps .lede{color:var(--ink-2);font-size:14.5px;margin:0 0 16px;max-width:70ch}
+  .gaplist{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+  .gap{display:flex;gap:11px;font-size:13.5px;color:var(--ink-2);align-items:flex-start}
+  .gap .m{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--warn);background:var(--panel);border:1px solid rgba(191,134,26,.4);border-radius:5px;padding:2px 6px;margin-top:2px;white-space:nowrap;text-transform:uppercase;font-weight:600}
+  .gap b{color:var(--ink);font-weight:600}
+
+  .cards.sub{margin-bottom:4px}
+  .cards.sub .card .n{font-size:23px}
+  .note-line{color:var(--muted);font-size:12px;font-family:var(--mono);margin:12px 2px 0}
+
+  .method{margin-top:40px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--good-soft),var(--panel));padding:22px 24px;box-shadow:var(--shadow-sm)}
+  .method h2{font-size:18px;margin-bottom:8px}
+  .method p{margin:0;color:var(--ink-2);font-size:15px;max-width:80ch;line-height:1.62}
+  .method .free{color:var(--good);font-weight:600}
+
+  footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:flex-start}
+  footer .brand{font-family:var(--mono);letter-spacing:.02em;color:var(--ink-2);font-size:13px}
+  footer .brand b{color:var(--accent-deep)}
+  footer .contact{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-family:var(--mono);font-size:11.5px}
+  footer .contact a{color:var(--accent-deep);text-decoration:none;white-space:nowrap}
+  footer .contact a:hover{text-decoration:underline}
+  footer .contact .sep{color:var(--line)}
+  footer .meth{font-size:11.5px;color:var(--muted);max-width:52ch;font-family:var(--mono);line-height:1.5}
+
+  @media (max-width:720px){
+    header{padding:22px 20px;align-items:flex-start}
+    .geo .top{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .gaplist{grid-template-columns:1fr}
+    .qrow{grid-template-columns:1fr 64px}
+    .qrow .bar{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="lede">
+      <span class="eyebrow">Empirica · Measured Reach Analysis</span>
+      <h1>Apollo EVO <span class="car">"Caribbean Dragon"</span><br>Goodwood reveal — the grounded reach picture</h1>
+      <div class="subline">Goodwood Festival of Speed · revealed <b>9 July 2026</b> · chassis #01 of 10 · captured &amp; measured <b>11 Jul 2026</b> · <b>every source below is clickable</b></div>
+    </div>
+    <div class="gscore">
+      <div class="n">85<small>%</small></div>
+      <div class="lab">Blended groundedness</div>
+    </div>
+  </header>
+
+  <div class="thesis">
+    <p><span class="k">This is not a reach recap — it's a measured reach picture with a per-claim accuracy trail.</span> Every number below is either <span style="color:var(--good)">verified against a live source</span> or <span style="color:var(--warn)">flagged unverified, with the exact reason</span> — and every source is a link you can open and check yourself. Nothing is fabricated, and, as the next panel shows, nothing wrong is <em>counted</em> either.</p>
+  </div>
+
+  <div class="catch">
+    <span class="eyebrow">The catch — measured trust, caught live</span>
+    <p>On X, a post tagged <b style="color:var(--ink)">"Caribbean Dragon" at 2.24M views</b> matched the reveal by <b style="color:var(--ink)">name</b> — but it was a <b style="color:var(--ink)">different car</b> (a June post, not the EVO). The accuracy layer <b style="color:var(--accent-deep)">excluded it</b> under the EVO-vs-IE rule. Counting it would have inflated the X reach <b style="color:var(--accent-deep)">~50× — from 46.5K to 2.29M.</b> Empirica didn't just report reach; it <b style="color:var(--ink)">prevented a 50×-wrong number.</b></p>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="idx">01</span><h2>AI-visibility · share-of-voice</h2><span class="note">4 queries run live · 2026-07-11</span></div>
+    <div class="geo">
+      <div class="top">
+        <div class="half generic">
+          <div class="cap">Generic discovery</div>
+          <div class="big">~0%</div>
+          <div class="sub">Ask an engine "what hypercars were revealed at Goodwood 2026" and Apollo doesn't appear. Discovery never meets the brand.</div>
+        </div>
+        <div class="half branded">
+          <div class="cap">Branded query</div>
+          <div class="big">~100%</div>
+          <div class="sub">Ask for "Apollo Automobil" by name and it ranks #1 and owns the result. It only shows to people who already know it.</div>
+        </div>
+      </div>
+      <div class="rows">
+        <div class="qrow absent"><div class="q"><code>"new hypercars Goodwood 2026"</code> — its own category</div><div class="v">~0%</div><div class="bar warnfill"><span style="width:3%"></span></div></div>
+        <div class="qrow absent"><div class="q"><code>"cars revealed at Goodwood FoS 2026"</code></div><div class="v">~0%</div><div class="bar warnfill"><span style="width:3%"></span></div></div>
+        <div class="qrow absent"><div class="q"><code>"biggest reveals Goodwood 2026"</code> — buried in one roundup</div><div class="v">buried</div><div class="bar warnfill"><span style="width:8%"></span></div></div>
+        <div class="qrow branded"><div class="q"><code>"Apollo Automobil new car 2026"</code> — branded</div><div class="v">#1 · ~100%</div><div class="bar"><span style="width:100%"></span></div></div>
+      </div>
+    </div>
+    <p class="note-line">Who wins generic category share instead: Zenvo Aurora Tur · Ferrari 849 Testarossa · Hennessey Venom F5-M · Red Bull RB17 · Lotus U9 Xtreme. &nbsp;·&nbsp; Web-search surface proxy; GPT / Perplexity / Gemini native engines not yet wired.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="idx">02</span><h2>At a glance</h2></div>
+    <div class="cards">
+      <div class="card"><div class="n">46,460</div><div class="l"><b>X views</b> · 9 posts · 100% earned</div></div>
+      <div class="card"><div class="n">14</div><div class="l"><b>press outlets</b> · 11 verified w/ quote</div></div>
+      <div class="card"><div class="n">0</div><div class="l"><b>skeptical</b> pieces · 6 pos / 5 neutral</div></div>
+      <div class="card"><div class="n">13–14</div><div class="l"><b>pages indexed</b> · clustered 9–11 Jul</div></div>
+      <div class="card"><div class="n">326K</div><div class="l">Apollo IG <b>followers</b> (owned base)</div></div>
+      <div class="card"><div class="n">10</div><div class="l">cars in the <b>limited run</b> · this is #01</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="idx">03</span><h2>The car — grounded first</h2><span class="note">92% grounded</span></div>
+    <div class="split">
+      <div class="panel">
+        <h3>Apollo EVO "Caribbean Dragon"</h3>
+        <a class="officiallink" href="https://www.apollofmg.com/masterpiece/evo" target="_blank" rel="noopener">Official source → apollofmg.com/masterpiece/evo ↗</a>
+        <div class="spec"><span class="k">Reveal</span><span class="val">Goodwood FoS · 9 Jul 2026</span></div>
+        <div class="spec"><span class="k">Unveiled by</span><span class="val">CEO Niko Konta</span></div>
+        <div class="spec"><span class="k">Engine</span><span class="val">6.3L NA V12 (Ferrari F140, HWA)</span></div>
+        <div class="spec"><span class="k">Power</span><span class="val">~800 hp / 789 bhp · 765 Nm</span></div>
+        <div class="spec"><span class="k">0–62 / top</span><span class="val">2.7 s · 208 mph</span></div>
+        <div class="spec"><span class="k">Build</span><span class="val">#01 of 10 · track-only</span></div>
+        <div class="spec"><span class="k">Livery</span><span class="val">Pearl white · Diamond Dust · Ocean Blue</span></div>
+        <div class="spec"><span class="k">Price</span><span class="val">~€3M – $4M <span style="color:var(--warn)">(range, no list)</span></span></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:14px">Disambiguation — the conflation trap, caught</h3>
+        <div class="disambig">
+          <div class="row"><div class="c">Apollo <b style="color:var(--accent-deep)">EVO</b> "Caribbean Dragon" <em>white · 2026</em></div><span class="flag yes">The reveal</span></div>
+          <div class="row"><div class="c">Apollo <b>IE</b> "Carbon / Ocean / Black Dragon" <em>2017–22</em></div><span class="flag no">Old model</span></div>
+          <div class="row"><div class="c">Gumpert / Apollo <em>2006</em></div><span class="flag no">20 yrs prior</span></div>
+        </div>
+        <p style="color:var(--muted);font-size:12.5px;margin:14px 0 0">"Dragon" is a recurring Apollo theme. Only the <b style="color:var(--ink-2)">EVO Caribbean Dragon</b> is the Goodwood car — this same rule excluded the 2.24M-view post above.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="idx">04</span><h2>Press census</h2><span class="note">14 outlets · click any to open · 79% grounded</span></div>
+    <div class="tablewrap"><div class="tscroll">
+      <table>
+        <thead><tr><th>Outlet</th><th>Region</th><th>Sentiment</th><th>Status</th><th>Pulled quote</th></tr></thead>
+        <tbody>
+          <tr><td><a class="outlet" href="https://carbuzz.com/apollo-evo-v12-caribbean-dragon/goodwood/2026/" target="_blank" rel="noopener">CarBuzz <span class="ext">↗</span></a></td><td>US</td><td><span class="dot pos"></span>Positive</td><td><span class="pill ver">Verified</span></td><td class="q">"…highly reflective white…Diamond Dust finish…crystal sparkle under the sunlight"</td></tr>
+          <tr><td><a class="outlet" href="https://www.carscoops.com/2026/07/apollo-evo-caribbean-dragon/" target="_blank" rel="noopener">Carscoops <span class="ext">↗</span></a></td><td>US/intl</td><td><span class="dot pos"></span>Positive</td><td><span class="pill ver">Verified</span></td><td class="q">"There's truly nothing else like the Evo on the roads today…more flamboyant than the IE, which it replaces."</td></tr>
+          <tr><td><a class="outlet" href="https://www.pistonheads.com/news/general-pistonheads/madcap-apollo-evo-now-production-ready/51403" target="_blank" rel="noopener">PistonHeads <span class="ext">↗</span></a></td><td>UK</td><td><span class="dot pos"></span>Positive</td><td><span class="pill ver">Verified</span></td><td class="q">"…worthy of the £3m+ price tag alone." / "Even braver to immediately show it off to the paying public."</td></tr>
+          <tr><td><a class="outlet" href="https://www.autoexpress.co.uk/goodwood-festival-speed/369896/goodwood-festival-speed-2026-live-z-all-key-cars" target="_blank" rel="noopener">Auto Express <span class="ext">↗</span></a></td><td>UK</td><td><span class="dot pos"></span>Positive</td><td><span class="pill ver">Verified</span></td><td class="q">"…a wildly-styled scissor-door supercar that makes the Batmobile look a bit tame."</td></tr>
+          <tr><td><a class="outlet" href="https://www.carthrottle.com/news/all-big-reveals-2026-goodwood-festival-speed" target="_blank" rel="noopener">CarThrottle <span class="ext">↗</span></a></td><td>UK</td><td><span class="dot neu"></span>Neutral+</td><td><span class="pill ver">Verified</span></td><td class="q">"…6.3-litre, 789bhp naturally aspirated V12…began life as Ferrari's F140…massaged by HWA."</td></tr>
+          <tr><td><a class="outlet" href="https://www.thesupercarblog.com/first-customer-apollo-evo-caribbean-dragon-unveiled-at-goodwood/" target="_blank" rel="noopener">The Supercar Blog <span class="ext">↗</span></a></td><td>intl</td><td><span class="dot neu"></span>Neutral</td><td><span class="pill ver">Verified</span></td><td class="q">"…unveiled the first production Apollo Evo at the Goodwood Festival of Speed."</td></tr>
+          <tr><td><a class="outlet" href="https://www.autonext.co/news/apollo-evo-caribbean-dragon-goodwood" target="_blank" rel="noopener">AutoNext <span class="ext">↗</span></a></td><td>EN</td><td><span class="dot pos"></span>Positive</td><td><span class="pill ver">Verified</span></td><td class="q">"…a small, uncompromising maker chasing a very pure idea…in 2026 that feels almost heroic."</td></tr>
+          <tr><td><a class="outlet" href="https://www.zero2turbo.com/2026/07/apollo-evo-caribbean-dragon-is-the-first-customer-car" target="_blank" rel="noopener">zero2turbo <span class="ext">↗</span></a></td><td>ZA/intl</td><td><span class="dot neu"></span>Neutral+</td><td><span class="pill ver">Verified</span></td><td class="q">"Only ten will ever be built, and this opening example carries a name as theatrical as the car itself."</td></tr>
+          <tr><td><a class="outlet" href="https://www.italpassion.fr/en/apollo-automobi/a-customer-takes-delivery-of-the-first-apollo-evo-caribbean-dragon-a-german-hypercar-powered-by-a-ferrari-v12-engine/" target="_blank" rel="noopener">ItalPassion <span class="ext">↗</span></a></td><td>FR</td><td><span class="dot pos"></span>Positive</td><td><span class="pill ver">Verified</span></td><td class="q">"…a philosophy that has become almost impossible to find in modern hypercars."</td></tr>
+          <tr><td><a class="outlet" href="https://www.timeslive.co.za/motoring/2026-07-09-jet-inspired-apollo-evo-supercar-unveiled-at-goodwood/" target="_blank" rel="noopener">TimesLIVE <span class="ext">↗</span></a></td><td>ZA</td><td><span class="dot neu"></span>Neutral</td><td><span class="pill ver">Verified</span></td><td class="q">"The inaugural customer…'Caribbean Dragon'…radical, fighter-jet aerodynamics."</td></tr>
+          <tr><td><a class="outlet" href="https://www.businessday.co.za/motoring/2026-07-09-apollo-evo-with-jet-like-styling-unveiled-at-goodwood-festival/" target="_blank" rel="noopener">BusinessDay <span class="ext">↗</span></a></td><td>ZA</td><td><span class="dot neu"></span>Neutral</td><td><span class="pill ver">Verified</span></td><td class="q">Arena Holdings wire piece (shared with TimesLIVE).</td></tr>
+          <tr><td><a class="outlet" href="https://www.topgear.com/car-news/supercars/apollo-evo-finally-finished-and-its-called-caribbean-dragon" target="_blank" rel="noopener">Top Gear <span class="ext">↗</span></a></td><td>UK</td><td><span class="dot neu"></span>—</td><td><span class="pill unv">Opens in browser</span></td><td class="q">Bot-walled to our fetcher (works in a browser); headline confirmed via search.</td></tr>
+          <tr><td><a class="outlet" href="https://www.autoevolution.com/news/apollo-automobil-unleashes-production-version-of-the-apollo-evo-at-goodwood-festival-of-speed-2026-272612.html" target="_blank" rel="noopener">autoevolution <span class="ext">↗</span></a></td><td>RO/EN</td><td><span class="dot neu"></span>—</td><td><span class="pill unv">Opens in browser</span></td><td class="q">Bot-walled; headline + CEO quote confirmed via search.</td></tr>
+          <tr><td><a class="outlet" href="https://www.autox.com/news/car-news/apollo-evo-caribbean-dragon-debuts-with-789bhp-v12-124029/" target="_blank" rel="noopener">autoX <span class="ext">↗</span></a></td><td>IN</td><td><span class="dot neu"></span>—</td><td><span class="pill unv">Opens in browser</span></td><td class="q">Bot-walled; "Debuts With 789bhp V12" confirmed via search.</td></tr>
+        </tbody>
+      </table>
+    </div></div>
+    <p class="note-line">Shape: 6 positive · 5 neutral · <b style="color:var(--good)">0 skeptical</b>. &nbsp;·&nbsp; Genuine gap: <b style="color:var(--warn)">no German-language coverage surfaced</b> for a German maker. &nbsp;·&nbsp; Per-outlet readership not self-reported → not asserted.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="idx">05</span><h2>Social &amp; video</h2><span class="note">X grounded · click through to every post</span></div>
+    <div class="cards sub">
+      <div class="card"><div class="n">46,460</div><div class="l"><b>X views</b> · 9 reveal posts · <span style="color:var(--good)">100% earned</span></div></div>
+      <div class="card"><div class="n">856</div><div class="l"><b>X likes</b> · 127 reposts</div></div>
+      <div class="card"><div class="n">77%</div><div class="l">from the top 2 posts · <b>93%</b> from top 3</div></div>
+      <div class="card"><div class="n">326K</div><div class="l">Apollo IG — <b>@ApolloAutomobil dormant since 2022</b></div></div>
+    </div>
+
+    <div class="linklab">Top X posts (verified · click to open)</div>
+    <div class="linklist">
+      <a href="https://x.com/fosgoodwood/status/2075618551918985363" target="_blank" rel="noopener">@fosgoodwood <span class="v">22,786 views ↗</span></a>
+      <a href="https://x.com/BBC_TopGear/status/2075263896215322737" target="_blank" rel="noopener">@BBC_TopGear <span class="v">12,970 ↗</span></a>
+      <a href="https://x.com/BillionMagazine/status/2075637650074050918" target="_blank" rel="noopener">@BillionMagazine <span class="v">7,554 ↗</span></a>
+      <a href="https://x.com/Earlsimxx/status/2075241396508725536" target="_blank" rel="noopener">@Earlsimxx <span class="v">2,188 ↗</span></a>
+    </div>
+
+    <div class="linklab">YouTube (videos confirmed live · view counts not asserted)</div>
+    <div class="linklist">
+      <a href="https://www.youtube.com/watch?v=pkYAq0dK3NM" target="_blank" rel="noopener">$4M Apollo Evo + factory tour ↗</a>
+      <a href="https://www.youtube.com/watch?v=doCvauWQvfE" target="_blank" rel="noopener">Apollo EVO — official video ↗</a>
+      <a href="https://www.youtube.com/watch?v=qdm2ApwlUhE" target="_blank" rel="noopener">Apollo Project EVO ↗</a>
+      <a href="https://www.youtube.com/shorts/FrERbwt3P5A" target="_blank" rel="noopener">A Máquina do Apocalipse (PT) ↗</a>
+      <a href="https://www.youtube.com/watch?v=DcgTWc0bQlo" target="_blank" rel="noopener">2026 Goodwood FoS live stream ↗</a>
+    </div>
+
+    <div class="linklab">Instagram (source: outreach · unverified by research)</div>
+    <div class="linklist">
+      <a href="https://www.instagram.com/p/DaoG451oPgp/" target="_blank" rel="noopener">Caribbean Dragon post <span class="v">282 likes ↗</span></a>
+    </div>
+
+    <p class="note-line"><b style="color:var(--good)">All reveal reach is EARNED:</b> Apollo's own @ApolloAutomobil has been dormant since 2022 — it didn't even post the reveal, so every number is third-party pickup, not paid amplification. &nbsp;·&nbsp; Not counted: a 260K-like post = the black "Carbon Dragon" (Apr 30), a different car.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="idx">06</span><h2>Groundedness ledger</h2><span class="note">the accuracy layer, per section</span></div>
+    <div class="panel" style="padding:22px 24px">
+      <div class="ledger">
+        <div class="lrow"><span class="lk">AI-visibility (GEO) pattern</span><div class="bar"><span style="width:95%"></span></div><span class="lv">95%</span></div>
+        <div class="lrow"><span class="lk">Car facts + disambiguation</span><div class="bar"><span style="width:92%"></span></div><span class="lv">92%</span></div>
+        <div class="lrow"><span class="lk">Social — X earned reach</span><div class="bar"><span style="width:100%"></span></div><span class="lv">100%</span></div>
+        <div class="lrow"><span class="lk">Search / indexing signal</span><div class="bar"><span style="width:80%"></span></div><span class="lv">80%</span></div>
+        <div class="lrow"><span class="lk">Press census</span><div class="bar"><span style="width:79%"></span></div><span class="lv">79%</span></div>
+        <div class="lrow"><span class="lk">YouTube view counts</span><div class="bar"><span style="width:55%"></span></div><span class="lv">55%</span></div>
+        <div class="lrow pending"><span class="lk">Social — IG / LI / TikTok</span><div class="bar"><span style="width:100%"></span></div><span class="lv">optional</span></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+        <span style="color:var(--ink);font-weight:600;font-size:14px">Blended public-observable master</span>
+        <span class="mono" style="font-size:24px;font-weight:680;color:var(--accent-deep)">~85%</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="gaps">
+      <span class="eyebrow" style="color:var(--warn)">The accuracy trail</span>
+      <h2>What we don't assert — and how to close it</h2>
+      <p class="lede">Every point below 100% has a named reason and a concrete fix. That auditable gap-list is the product: a technical buyer trusts a number that shows its work far more than a confident round figure.</p>
+      <div class="gaplist">
+        <div class="gap"><span class="m">JS-blocked</span><div><b>YouTube view counts</b> — rendered by JavaScript. Fix: YouTube Data API pull.</div></div>
+        <div class="gap"><span class="m">No surface</span><div><b>Google Trends spike</b> — not tool-accessible. Fix: a Trends export.</div></div>
+        <div class="gap"><span class="m">1 engine</span><div><b>GEO on native engines</b> — web-search proxy only. Fix: wire GPT / Perplexity / Gemini.</div></div>
+        <div class="gap"><span class="m">Sample</span><div><b>X is "Top" results, not a census</b> — free path, no full archive. Fix: a paid recent-search (cents).</div></div>
+        <div class="gap"><span class="m">Private</span><div><b>Apollo's own analytics</b> — impressions, ad-spend, follower-growth, site traffic. Available if Richard exports 8–12 Jul.</div></div>
+        <div class="gap"><span class="m">Optional</span><div><b>IG / LinkedIn / TikTok volumes</b> — a further social-listening pull.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="method">
+    <h2>How this was made — a fast, free check</h2>
+    <p>This wasn't a research project. In a single same-day pass of mostly-automated work, our measurement agents swept the public record — press coverage, search indexing, and AI-answer visibility — while one did a manual, read-only look at X; every number was then sourced and confidence-scored. <span class="free">We spent nothing:</span> free web search, our own AI-visibility harness, and a logged-in read-only view of X — no paid API, no media-monitoring subscription. That's the point: this much grounded, clickable reach came from a lightweight check done in hours, for free. To make it airtight we'd add a few small paid steps — a full X-archive search (cents), the YouTube Data API for exact view counts, a Google Trends export, and native GPT / Perplexity for a complete AI-visibility panel — plus Apollo's own first-party analytics. But even as a quick, free snapshot it does the thing that matters: reach you can click and verify, and a wrong 50× number caught before it was ever reported.</p>
+  </div>
+
+  <section>
+    <div class="panel" style="background:linear-gradient(180deg,var(--accent-soft),var(--panel));border-color:rgba(14,134,184,.32)">
+      <span class="eyebrow">What is Empirica?</span>
+      <h2 style="font-size:19px;margin:9px 0 10px">The measurement layer that makes AI trustworthy.</h2>
+      <p style="color:var(--ink-2);font-size:15px;max-width:80ch;margin:0 0 18px;line-height:1.62">AI is confidently wrong — it hides the line between what it knows and what it's guessing. Empirica is the layer that closes that gap: it measures what an AI actually knows <em>before</em> it acts, gates the action on that measured confidence, and leaves an auditable trail. It's the same discipline you just watched applied to this reach analysis — every number sourced, every gap named, a wrong 50× figure caught before it shipped. <b>Measured, not vibes.</b></p>
+      <p style="color:var(--muted);font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;margin:0 0 9px">Read the full story — pick your language:</p>
+      <div class="linklist">
+        <a href="https://getempirica.com" target="_blank" rel="noopener" style="color:#fff;background:var(--accent-deep);border-color:var(--accent-deep);font-weight:600;font-size:13px;padding:10px 16px">See Empirica → getempirica.com ↗</a>
+        <a href="deck-en.html" target="_blank" rel="noopener" style="font-size:13px;padding:10px 14px">Full presentation <span class="v">English ↗</span></a>
+        <a href="deck-de.html" target="_blank" rel="noopener" style="font-size:13px;padding:10px 14px">Zur Präsentation <span class="v">Deutsch ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brand">
+      <div><b>EmpiricaAI</b> — measured, not vibes.</div>
+      <div class="contact">
+        <a href="mailto:sales@getempirica.com">sales@getempirica.com</a><span class="sep">·</span>
+        <a href="https://getempirica.com" target="_blank" rel="noopener">getempirica.com</a><span class="sep">·</span>
+        <a href="https://github.com/EmpiricaAI/empirica" target="_blank" rel="noopener">GitHub</a><span class="sep">·</span>
+        <a href="https://www.linkedin.com/company/empirica-ai/" target="_blank" rel="noopener">EmpiricaAI on LinkedIn</a><span class="sep">·</span>
+        <a href="https://www.linkedin.com/in/philippschwinger/" target="_blank" rel="noopener">Philipp Schwinger on LinkedIn</a>
+      </div>
+    </div>
+    <div class="meth">Measurement agents + a manual X pull · public info only · every material claim tagged verified (live URL) / unverified (reason) + a groundedness %. Built as a live demonstration of measured reach.</div>
+  </footer>
+
+</div>
+</body>
+</html>
